@@ -1,326 +1,342 @@
-# Egg Forge (tên tạm) — Kế hoạch thiết kế game
+# Egg Forge (working title) — Game Design Plan
 
-Game Roblox thể loại nuôi pet. Người chơi xuống núi, đẩy phôi trứng lên đỉnh, dùng búa đập cho trứng lên bậc hiếm với nguy cơ vỡ, rồi ấp nở ra pet đẻ tiền.
+A Roblox pet game. Players go down a mountain, push raw eggs up to the summit, smash them with a hammer to raise their rarity at the risk of breaking them, then hatch pets that earn money.
 
-Ký hiệu trong tài liệu:
-- **[CHỐT]** chủ game đã quyết.
-- **[ĐỀ XUẤT]** do Claude đề xuất, chủ game chưa phản đối nhưng cũng chưa xác nhận rõ. Mọi con số đều thuộc loại này và **chưa ai chơi thử để cân bằng**.
-- **[MỞ]** chưa quyết.
+The game is in English. All in-game text uses the terms in the glossary below.
 
-UI làm theo skill riêng `brick-sim-ui` (dùng chung cho mọi game, không phụ thuộc tài liệu này).
+Tags used in this document:
+- **[DECIDED]** the owner decided this.
+- **[PROPOSED]** proposed by Claude; the owner has not objected but has not explicitly confirmed. Every number is in this group and **none has been playtested**.
+- **[OPEN]** not decided.
 
----
+UI follows the separate `brick-sim-ui` skill, which is shared across games and does not depend on this document.
 
-## 1. Hướng dẫn một câu
+## Glossary (in-game terms)
 
-"Đẩy phôi trứng lên đe. Đập cho nó hiếm lên. Dừng lúc nào tùy mày. Vỡ là mất."
-
-## 2. Vòng chơi [CHỐT]
-
-1. Từ đỉnh núi trượt xuống một vùng.
-2. Chạm vào một quả phôi, nó dính trước mặt, đẩy lên dốc về đỉnh.
-3. Đặt lên đe, đập: trứng to dần, đủ to thì nổ sang bậc kế.
-4. Chọn nở luôn hoặc đập tiếp. Vỡ thì mất trứng.
-5. Đặt vào ổ ấp trong chuồng, nở ra pet, pet đẻ tiền mỗi giây.
-6. Trong lúc chờ ấp thì lên máy tập chân. Tiền mua búa, máy tập, chỗ trong chuồng. Xuống vùng sâu hơn.
-
-Những thứ **không có** [CHỐT]: rebirth, tặng trứng miễn phí, trade pet.
-
-Yêu cầu nền [CHỐT]: vui cả khi chỉ có một người chơi; người mới vào xem hướng dẫn là hiểu ngay; có gacha gây tò mò, có đồ hiếm để nhiều người săn.
-
----
-
-## 3. Bản đồ
-
-### Bố cục [CHỐT]
-
-```
-                    [ ĐỈNH NÚI ]
-        quảng trường: đe, shop, Index, máy tập chân
-        chuồng người chơi xếp vòng quanh (vùng an toàn)
-              ╱            │            ╲
-           vùng A        vùng B        vùng C        tầng 1
-              │         ╱    ╲            │
-           vùng D    vùng E  vùng F    vùng G        tầng 2
-              │                 │          │
-            ???               ???       vùng H       tầng 3
-
-        [ Ô SỰ KIỆN ] sát quảng trường
-        [ CỔNG THẾ GIỚI 2 ] ở quảng trường
-```
-
-- Người chơi bắt đầu ở trên cao. Các vùng chia nhánh đi xuống núi. Xuống lấy trứng, đẩy lên.
-- Mỗi vùng có tên riêng, màu riêng, loại trứng riêng mang tên vùng (ví dụ Jungle Egg, chữ màu xanh rừng).
-- Phôi rải sẵn khắp nơi trong vùng.
-- Trứng vùng tầng dưới phải đẩy xuyên qua các tầng trên mới về tới đỉnh.
-
-### Chi tiết [ĐỀ XUẤT]
-
-- Đường lên: dốc thoải là chính, có **gờ nghỉ** từng đoạn; vài đoạn dốc đứng làm đường tắt bên cạnh đường vòng an toàn.
-- Mỗi vùng một kiểu chướng ngại (bùn làm chậm, cầu hẹp, băng trơn, mép dung nham, trọng lực thấp).
-- Đường xuống: máng trượt từ đỉnh tới từng vùng đã tới được.
-- Càng vào sâu trong một vùng, phôi càng dày và tỉ lệ gặp Phôi Lạ càng cao.
-- Nên có vài lối lên đỉnh, không dồn về một cổng, để giảm phục kích.
-
-### Chặn người mới nhảy cóc [ĐỀ XUẤT]
-
-Không khóa cổng. Ai cũng đi vào được mọi vùng để nhìn. Mỗi loại trứng ghi "Cần Sức Chân N"; **chưa đủ Sức Chân thì không dính được quả trứng đó**. (Phải chặn hẳn chứ không chỉ làm chậm, nếu không người cấp cao bỏ trứng xịn sát cổng cho người mới lấy, thành tặng trứng trá hình.)
-
-### Mở rộng về sau [ĐỀ XUẤT]
-
-- Nối vùng mới vào cuối nhánh (mỗi nhánh sâu tối đa 3), cuối mỗi nhánh để sẵn lối "???".
-- Một ô đất trống sát quảng trường cho vùng sự kiện dịp lễ.
-- Thế giới 2 qua cổng dịch chuyển, mở khi hoàn thành một tỉ lệ Index của Thế giới 1 (không tính các ô Đột biến).
-
-### [MỞ]
-
-Số vùng và tên vùng lúc ra mắt.
-
----
-
-## 4. Đẩy trứng
-
-### [CHỐT]
-
-- Trứng to ngang hoặc nhỏ hơn nhân vật một chút.
-- Trứng **dính vào người lúc đẩy, không dùng vật lý**.
-- Một chỉ số duy nhất là **Sức Chân**, tập trên **một máy tập chân**.
-
-### [ĐỀ XUẤT]
-
-- Chạm vào phôi là dính trước mặt. Mỗi người một quả. Có nút thả, thả thì trứng nằm yên tại chỗ.
-- Đang đẩy thì đi chậm hơn, tùy trứng nặng so với Sức Chân; lên dốc chậm thêm.
-- Đang đẩy thì không vung búa được, muốn đánh phải thả trứng.
-- Bị đập trúng thì trứng tuột ra, trượt về gờ nghỉ gần nhất. Ai chạm trước (và đủ Sức Chân) thì đẩy tiếp.
-- Trứng thuộc về người mang nó qua cổng đỉnh núi.
-- Trứng chỉ mất khi người đẩy bị hất xuống sông, dung nham, vực lúc đang dính trứng, hoặc khi vỡ trên đe.
-- Trứng bỏ không quá lâu thì tự biến mất.
-- Máy chủ đặt vị trí trứng theo người đẩy và vẫn kiểm tra thời gian leo của từng quả để chống gian lận.
-
-### Máy tập chân [ĐỀ XUẤT]
-
-- Sức Chân quyết định: đẩy được trứng nặng cỡ nào, đẩy lên dốc nhanh bao nhiêu, chạy tay không nhanh bao nhiêu.
-- Đứng lên máy là tự tăng, treo máy được. Bấm đúng nhịp thì tăng nhanh hơn. Pet đứng cạnh cho thêm hệ số.
-- Máy có nhiều cấp mua bằng tiền trong game. Mỗi cấp có trần, để treo máy không nhảy cóc được vùng.
-
----
-
-## 5. Trứng và bậc hiếm
-
-### [CHỐT]
-
-- Phôi lấy ở vùng khó thì vốn đã xịn hơn (mức tiền gốc cao hơn). Nhưng đó chỉ là phôi.
-- Phôi nào mới lấy về cũng ở bậc thấp nhất. Mang về đập mới lên bậc.
-- Thang bậc: **Phôi → Rare → Epic → Legendary → Mythic → Divine**. Divine là bậc cuối.
-- Đập thì trứng **to dần**, **glow và hiệu ứng tăng dần**; đủ to thì **nổ sang hình dạng bậc kế**. Vỡ thì mất trứng luôn.
-- Phôi chưa đập vẫn nở được, nhưng ra **con đểu**.
-- Tên trứng viết màu của vùng; bậc hiếm viết màu của bậc.
-- **Form Đột biến** là đỉnh của một quả trứng thường đập tới cùng. Hệ số **gấp đôi Divine**. Trứng to **×100**, kèm hiệu ứng.
-- Tiền mỗi giây nhân theo vùng; vùng xịn nhất hệ số phải khủng.
-- Divine khó lên nên giá trị phải cao.
-
-### Chống hiểu nhầm [ĐỀ XUẤT]
-
-Người chơi không được nghĩ rằng trên map có sẵn trứng hiếm hơn để săn.
-
-- Bậc thấp nhất gọi là **PHÔI** (RAW), không gọi là Common. Trên map không bao giờ hiện chữ độ hiếm.
-- Nhãn trên trứng ngoài map: tên vùng, `PHÔI ○○○○○○`, "Mang về đe để đập".
-- Mọi phôi trong cùng một vùng giống hệt nhau: xỉn, không glow. Màu và ánh sáng chỉ xuất hiện trên đe.
-- Hướng dẫn 30 giây đầu, không bỏ qua được: đẩy một quả phôi, đập 2 nhát chắc thành công cho nổ sang Rare, hiện hai nút NỞ LUÔN / ĐẬP TIẾP.
-- Cạnh đe có bảng vẽ thang 6 bậc, "Phôi nào cũng lên được Divine".
-
-### Hệ số bậc [ĐỀ XUẤT]
-
-| Bậc | Hệ số |
+| Term | Meaning |
 |---|---|
-| Phôi (con đểu) | ×1 |
+| Raw | The lowest tier; every egg picked up on the map is a Raw egg |
+| Rare, Epic, Legendary, Mythic, Divine | Tiers reached by smashing. Divine is the last tier |
+| Mutated | The form above Divine, reached from a max-size Divine egg |
+| Strange Egg | A raw egg that spawns already mutated |
+| Smash | A hammer hit on the anvil |
+| Miss / Break / Jackpot / Mega Jackpot | Outcomes of a gamble hit |
+| Leg Power | The single trainable stat |
+| Leg Machine | The training machine in the pen |
+| Anvil, Pen, Incubator, Index, Guardian | As named |
+
+---
+
+## 1. One-line tutorial
+
+"Push a raw egg up to the anvil. Smash it to make it rarer. Stop whenever you want. If it breaks, it's gone."
+
+## 2. Core loop [DECIDED]
+
+1. From the summit, slide down into a zone.
+2. Touch a raw egg; it attaches in front of you. Push it up the slope to the summit.
+3. Put it on the anvil and smash: the egg grows, and at full size it pops into the next tier.
+4. Choose to hatch now or keep smashing. If it breaks, the egg is lost.
+5. Place it in an incubator in your pen; it hatches into a pet that earns money per second.
+6. Train on the Leg Machine while eggs incubate. Money buys hammers, machines and pen slots. Go to a deeper zone.
+
+Things the game does **not** have [DECIDED]: rebirth, free egg gifting, pet trading.
+
+Base requirements [DECIDED]: fun with a single player; a newcomer understands the game from the tutorial alone; gacha that makes players curious, with rare things many players want to hunt.
+
+---
+
+## 3. Map
+
+### Layout [DECIDED]
+
+```
+                    [ SUMMIT ]
+        plaza: anvils, shop, Index, Leg Machine
+        player pens in a ring (safe zone)
+              /            |            \
+           zone A        zone B        zone C        tier 1
+              |         /    \            |
+           zone D    zone E  zone F    zone G        tier 2
+              |                 |          |
+            ???               ???       zone H       tier 3
+
+        [ EVENT PLOT ] next to the plaza
+        [ WORLD 2 PORTAL ] on the plaza
+```
+
+- Players start at the top. Zones branch downhill. Go down for eggs, push them up.
+- Each zone has its own name, color and egg type named after the zone (for example Jungle Egg, written in jungle green).
+- Raw eggs are scattered everywhere in a zone.
+- An egg from a lower tier must be pushed through the tiers above it to reach the summit.
+
+### Details [PROPOSED]
+
+- Uphill routes: mostly gentle slope with **rest ledges** at intervals; a few steep sections as shortcuts beside a longer safe line.
+- One hazard style per zone (mud that slows, narrow bridges, slippery ice, lava edges, low gravity).
+- Way down: slides from the summit to each zone the player can reach.
+- Deeper inside a zone, raw eggs are denser and the Strange Egg chance is higher.
+- Several ways up to the summit rather than one gate, to reduce ambushes.
+
+### Stopping newcomers from skipping ahead [PROPOSED]
+
+No locked gates. Anyone may walk into any zone and look. Each egg type shows "Needs Leg Power N"; **without enough Leg Power the egg will not attach**. (It must be a hard block, not a slowdown; otherwise a high-level player drops a good egg next to the gate for a newcomer, which is gifting in disguise.)
+
+### Expansion [PROPOSED]
+
+- Append new zones at the end of a branch (each branch at most 3 deep); every branch ends in a "???" path.
+- One empty plot next to the plaza for holiday event zones.
+- World 2 through a portal, unlocked by completing a share of World 1's Index (Mutated slots do not count).
+
+### [OPEN]
+
+Number and names of zones at launch.
+
+---
+
+## 4. Pushing eggs
+
+### [DECIDED]
+
+- An egg is about the character's size or slightly smaller.
+- The egg **attaches to the player while pushing; no physics**.
+- There is a single stat, **Leg Power**, trained on **one Leg Machine**.
+
+### [PROPOSED]
+
+- Touching a raw egg attaches it in front of you. One egg per player. A button drops it; a dropped egg stays where it is.
+- While pushing you move slower, depending on egg weight versus Leg Power; slower again on slopes.
+- You cannot swing the hammer while pushing; drop the egg first.
+- When hit, the egg detaches and slides back to the nearest rest ledge. Whoever touches it first (with enough Leg Power) pushes on.
+- An egg belongs to whoever carries it through the summit gate.
+- An egg is lost only when its pusher is knocked into a river, lava or the void while attached, or when it breaks on the anvil.
+- Abandoned eggs despawn after a while.
+- The server sets the egg's position from the pusher and still validates climb time per egg against cheating.
+
+### Leg Machine [PROPOSED]
+
+- Leg Power sets how heavy an egg you can push, how fast you push uphill, and how fast you run empty-handed.
+- Standing on the machine trains passively (AFK allowed). Timed taps train faster. Nearby pets add a bonus.
+- Machines come in tiers bought with in-game money. Each tier has a cap, so idle training cannot skip zones.
+
+---
+
+## 5. Eggs and tiers
+
+### [DECIDED]
+
+- An egg from a harder zone is inherently better (higher base income), but it is only a raw egg.
+- Every egg starts at the lowest tier. Smashing raises it.
+- Tier ladder: **Raw → Rare → Epic → Legendary → Mythic → Divine**. Divine is the last tier.
+- Smashing makes the egg **grow**, with **glow and effects increasing**; at full size it **pops into the next tier's form**. A break loses the egg.
+- An unsmashed raw egg can still hatch, into a **junk pet**.
+- The egg's name is written in the zone color; the tier is written in the tier color.
+- The **Mutated form** is the peak of a normal egg smashed all the way. Its multiplier is **double Divine**. The egg scales **×100**, with effects.
+- Income multiplies by zone; the best zone's multiplier must be huge.
+- Divine is hard to reach, so its value must be high.
+
+### Preventing misunderstanding [PROPOSED]
+
+Players must not think rarer eggs already exist on the map to hunt for.
+
+- The lowest tier is called **RAW**, never Common. No tier word ever appears on the map.
+- Label on a map egg: zone name, `RAW ○○○○○○`, "Take it to the anvil".
+- All raw eggs in one zone look identical: dull, no glow. Color and light appear only on the anvil.
+- Unskippable first 30 seconds: push one raw egg, land two guaranteed hits so it pops to Rare, then show the two buttons HATCH / SMASH.
+- A board next to the anvils draws the six-tier ladder: "Any raw egg can reach Divine".
+
+### Tier multipliers [PROPOSED]
+
+| Tier | Multiplier |
+|---|---|
+| Raw (junk pet) | ×1 |
 | Rare | ×3 |
 | Epic | ×10 |
 | Legendary | ×40 |
 | Mythic | ×200 |
-| Divine | ×5.000 |
-| Đột biến | ×10.000 |
+| Divine | ×5,000 |
+| Mutated | ×10,000 |
 
-### Mức gốc theo vùng [ĐỀ XUẤT]
+### Zone base income [PROPOSED]
 
-Nhảy vọt dần: $1 → $10 → $250 → $15K → $2,5M mỗi giây. Số lớn hiển thị rút gọn (K, M, B, T, Qa).
+Accelerating: $1 → $10 → $250 → $15K → $2.5M per second. Large numbers are abbreviated (K, M, B, T, Qa).
 
-**Tiền/giây = mức gốc của vùng × hệ số bậc × biến thể màu.**
+**Income per second = zone base × tier multiplier × color variant.**
 
-Divine của vùng N ngang khoảng một con Epic của vùng N+2. Trứng vùng rẻ lên Divine vẫn đáng khoe nhưng không vượt trứng vùng sâu.
+A Divine from zone N is worth about an Epic from zone N+2. A cheap-zone Divine is worth showing off but does not beat deep-zone eggs.
 
-### Kích cỡ trứng theo bậc [ĐỀ XUẤT]
+### Egg size by tier [PROPOSED]
 
-Phôi ×1, Rare ×1,2, Epic ×1,5, Legendary ×2, Mythic ×4, Divine ×4–5 (vẫn nằm trên đe), Đột biến ×100 (bay lên trời, treo trên chuồng trong lúc ấp, cả server thấy, trời đổi màu theo vùng, thông báo toàn server).
+Raw ×1, Rare ×1.2, Epic ×1.5, Legendary ×2, Mythic ×4, Divine ×4–5 (still on the anvil), Mutated ×100 (rises into the sky, hangs over the pen while incubating, visible to the whole server, sky tinted by the zone color, server-wide announcement).
 
 ---
 
-## 6. Đập trứng
+## 6. Smashing
 
-### [CHỐT]
+### [DECIDED]
 
-- Mỗi nhát có thể: lên, **trượt**, **vỡ hỏng**, hoặc **jackpot**.
-- Bậc càng cao thì tỉ lệ vỡ càng tăng, tỉ lệ jackpot cũng tăng.
-- **Nhát lên size thì an toàn** (chỉ lên hoặc trượt). **Nhát làm trứng nổ sang bậc kế mới là nhát cược.**
-- **Divine max size phải qua một nhát cược cuối** mới thành Đột biến. Vỡ thì mất.
-- Jackpot hai mức như bảng dưới.
+- A hit can: succeed, **Miss**, **Break**, or **Jackpot**.
+- The higher the tier, the higher the Break chance and the higher the Jackpot chance.
+- **Size hits are safe** (grow or Miss only). **The hit that pops the egg into the next tier is the gamble.**
+- **A max-size Divine needs one final gamble hit** to become Mutated. A break loses it.
+- Jackpot has two levels, as in the table below.
 
-### Bảng tỉ lệ nhát cược [ĐỀ XUẤT]
+### Gamble hit odds [PROPOSED]
 
-| Trứng đang ở | Lên bậc | Trượt | Vỡ | Jackpot | Mega Jackpot |
+| Egg is at | Tier up | Miss | Break | Jackpot | Mega Jackpot |
 |---|---|---|---|---|---|
-| Phôi | 65% | 22,9% | 10% | 2% | 0,1% |
-| Rare | 55% | 21,7% | 18% | 5% | 0,3% |
-| Epic | 42% | 19,4% | 30% | 8% | 0,6% |
+| Raw | 65% | 22.9% | 10% | 2% | 0.1% |
+| Rare | 55% | 21.7% | 18% | 5% | 0.3% |
+| Epic | 42% | 19.4% | 30% | 8% | 0.6% |
 | Legendary | 28% | 14% | 45% | 12% | 1% |
 | Mythic | 15% | 3% | 60% | 20% | 2% |
 
-| Trứng đang ở | Jackpot | Mega Jackpot |
+| Egg is at | Jackpot | Mega Jackpot |
 |---|---|---|
-| Phôi | Nhảy 3 bậc (Legendary) | Thẳng lên Divine |
-| Rare | Nhảy 3 bậc (Mythic) | Thẳng lên Divine |
-| Epic | Thẳng lên Divine | Divine đã max size |
-| Legendary | Thẳng lên Divine | Thành Đột biến |
-| Mythic | Divine đã max size | Thành Đột biến, chắc chắn con hiếm hơn |
+| Raw | Jump 3 tiers (Legendary) | Straight to Divine |
+| Rare | Jump 3 tiers (Mythic) | Straight to Divine |
+| Epic | Straight to Divine | Divine at max size |
+| Legendary | Straight to Divine | Becomes Mutated |
+| Mythic | Divine at max size | Becomes Mutated, guaranteed the rarer pet |
 
-Với bảng này khoảng 1 trên 14 quả phôi sống tới Divine. Tỉ lệ của nhát cược cuối ở Divine: **[MỞ]**.
+With this table roughly 1 raw egg in 14 survives to Divine. Odds of the final Divine gamble: **[OPEN]**.
 
-### Chi tiết [ĐỀ XUẤT]
+### Details [PROPOSED]
 
-- Tỉ lệ của nhát kế tiếp luôn hiện trên màn hình trước khi bấm.
-- Mỗi nhát tốn tiền, giá tăng theo bậc. Búa gỗ miễn phí ở vài bậc đầu. Giá nhát cược ở Divine là chỗ tiêu tiền lớn nhất game.
-- Mỗi bậc chỉ 2–3 nhát lên size, hoặc có thanh canh nhịp (đập đúng lúc lên 2 nấc), để đoạn này không nhàm.
-- Trượt = không có gì xảy ra, chỉ mất tiền nhát búa.
-- Khi vỡ, bóng con pet đáng lẽ nở ra bay vụt lên trời.
-- Jackpot: trứng nháy vàng, nổ liên tiếp qua từng bậc. Mega Jackpot: màn hình trắng, chữ cầu vồng, thông báo toàn server.
-- Mỗi người có đe riêng trong chuồng; đe ở quảng trường để khoe.
-- Búa xịn hơn thì tỉ lệ đập tốt hơn.
-- Lưu ý cân bằng: tính thuần bằng tiền thì đập từ Mythic lên Divine luôn lời hơn dừng. Nếu thấy ai cũng đập tới cùng thì hạ hệ số Divine hoặc tăng tỉ lệ vỡ ở Mythic.
+- The next hit's odds are always on screen before the player commits.
+- Every hit costs money; cost rises with tier. The wooden hammer is free on the first tiers. The Divine gamble hit is the game's biggest money sink.
+- Only 2–3 size hits per tier, or a timing bar (a well-timed hit grows two steps), so this phase is not a chore.
+- Miss = nothing happens; only the hit's cost is lost.
+- On Break, the silhouette of the pet that would have hatched flies up and away.
+- Jackpot: the egg flashes gold and pops through each tier in sequence. Mega Jackpot: white screen, rainbow text, server-wide announcement.
+- Each player has their own anvil in the pen; plaza anvils are for showing off.
+- Better hammers improve smashing odds.
+- Balance note: in pure money terms, gambling from Mythic to Divine always beats stopping. If everyone smashes to the end, lower the Divine multiplier or raise the Mythic Break chance.
 
 ---
 
-## 7. Ấp, nở, gacha
+## 7. Incubating, hatching, gacha
 
-### [ĐỀ XUẤT]
+### [PROPOSED]
 
-- Thời gian ấp tăng theo bậc (khoảng 10 giây đến 4 giờ). Ban đêm trong game ấp nhanh hơn; pet hỗ trợ giảm thời gian; số ổ ấp có hạn.
-- Trứng đang ấp và pet trong chuồng không ai lấy được.
-- Lúc nở lộ từng lớp: bóng đen → con gì → biến thể màu → con số "1 trên X" và thông báo server nếu đủ hiếm.
-- Gacha lúc nở: con nào trong bậc đó, rồi biến thể màu (Vàng 1/20, Cầu vồng 1/100, Hắc ám 1/1000). Không có Huge/Titanic; "size" chỉ dùng cho trứng.
+- Incubation time grows with tier (about 10 seconds to 4 hours). Faster during in-game night; helper pets shorten it; incubator slots are limited.
+- Incubating eggs and pets in a pen cannot be taken by anyone.
+- The hatch reveals in beats: silhouette → which pet → color variant → the "1 in X" number and a server announcement if rare enough.
+- Hatch gacha: which pet within the tier, then color variant (Gold 1/20, Rainbow 1/100, Dark 1/1,000). No Huge/Titanic; "size" belongs to eggs only.
 
 ### Index
 
-- Mỗi vùng một trang: ô đầu là con đểu, tiếp theo là pet từng bậc, **hai ô cuối là 2 con xịn nhất, chỉ ra từ form Đột biến** [CHỐT], hiện bóng đen khi chưa có.
-- Đủ trang thì có hệ số tiền nhỏ vĩnh viễn [ĐỀ XUẤT].
+- One page per zone: the first slot is the junk pet, then pets per tier, and **the last two slots are the two best pets, which come only from the Mutated form** [DECIDED]; they show as silhouettes until owned.
+- Completing a page gives a small permanent income bonus [PROPOSED].
 
 ---
 
-## 8. Trứng thừa, bán, ghép
+## 8. Spare pets: selling and fusing
 
-### [CHỐT]
+### [DECIDED]
 
-- Pet thừa **bán được ở shop** lấy tiền.
-- Pet **ghép được**.
-- **Không có trade.**
+- Spare pets can be **sold at the shop** for money.
+- Pets can be **fused**.
+- **No trading.**
 
-### [ĐỀ XUẤT]
+### [PROPOSED]
 
-- Ghép 3 con giống nhau lên một biến thể màu.
-- Số chỗ trong chuồng có hạn và là cái phanh chính của kinh tế; mua thêm bằng tiền trong game.
-
----
-
-## 9. Phôi đột biến và trứng shop
-
-### [CHỐT]
-
-- Có **phôi đột biến sẵn**. Nó bỏ qua thang bậc, **chỉ đập lên size rồi max**.
-- Mua trứng trong shop có thể ra phôi đột biến.
-- **Không tặng trứng miễn phí.** Chỉ tặng được bằng Robux. Tặng 50 trứng cho người mới để họ phát triển nhanh.
-- Trứng shop là **dòng giới hạn**, **mỗi 2 tuần ra một trứng mới**.
-- Mỗi đợt là **một trang Index 10–12 con**.
-
-### [ĐỀ XUẤT]
-
-- Phôi Lạ trên núi: thỉnh thoảng một quả phôi sinh ra đã đột biến (khoảng 1/2.000, vùng sâu cao hơn). Trông khác hẳn mọi phôi khác, cả vùng nhìn thấy, guardian đuổi dai hơn khi đẩy nó. Chủ game chấp nhận việc người chơi nhảy server để săn [CHỐT: kệ].
-- Phôi đột biến bắt đầu ở Divine; đập lên size tới max là thành Đột biến. Phôi đột biến mua từ shop không vỡ, đập trượt chỉ mất tiền búa.
-- Trứng shop vào thẳng chuồng, không cần đẩy lên núi, đập như mọi trứng.
-- Mỗi trứng bán 14 ngày rồi gỡ vĩnh viễn, không bán lại. Dịp lễ thì thay bằng trứng đặc biệt kèm vùng sự kiện.
-- Trang 12 con: Phôi 1, Rare 3, Epic 2, Legendary 2, Mythic 1, Divine 1, Đột biến 2. Đủ trang có huy hiệu vĩnh viễn. Ô bỏ lỡ để trống mãi, có ghi ngày.
-- Pet giới hạn lấy mức gốc theo vùng sâu nhất của chủ, chốt tại lúc nở; phải nở trước khi hết đợt.
-- Shop hiện bóng đen và đếm ngược của trứng kế tiếp. Mỗi đợt cho một quả miễn phí qua nhiệm vụ.
-- Robux cũng bán đồ tiện ích: hệ số tập ×2, ×2 tiền, ×2 may mắn toàn server, thêm ổ ấp, VIP.
-
-### [MỞ]
-
-- Trứng quà tặng tính mức gốc theo vùng của người nhận hay người tặng. Theo người nhận thì người mới nhận 50 con yếu mãi mãi, ngược với ý "phát triển nhanh". Claude đề nghị theo người tặng.
-- Người không trả Robux có kiếm thêm được trứng giới hạn bằng nhiệm vụ không.
+- Fuse 3 identical pets to raise the color variant by one.
+- Pen slots are limited and are the economy's main brake; more are bought with in-game money.
 
 ---
 
-## 10. Búa, đập nhau, guardian
+## 9. Mutated eggs and shop eggs
 
-### [CHỐT]
+### [DECIDED]
 
-- Người chơi **có sẵn búa**, dùng để **đập nhau**.
-- **Guardian không đập được.**
-- Không cần vùng bảo vệ người mới: trứng tầng 1 là trứng đểu, cướp cũng không được gì.
+- **Pre-mutated eggs** exist. They skip the tier ladder and **only need size hits to max**.
+- Buying eggs in the shop can yield a mutated egg.
+- **No free egg gifting.** Gifting is only possible with Robux. Gifting 50 eggs to a newcomer lets them progress fast.
+- Shop eggs are a **limited line**; **a new egg every 2 weeks**.
+- Each run is **one Index page of 10–12 pets**.
 
-### [ĐỀ XUẤT]
+### [PROPOSED]
 
-- Đập trúng người: văng ra, choáng khoảng 1 giây, tuột trứng. Không có máu, không ai chết.
-- Trứng không vỡ vì bị đập.
-- Búa hồi chiêu khoảng 2 giây; bị đập xong miễn nhiễm 3 giây; quảng trường và chuồng là vùng an toàn.
-- Mọi búa đẩy văng như nhau; búa xịn chỉ khác tỉ lệ đập trứng.
-- Guardian đi tuần khắp vùng, báo đòn trước khoảng 1 giây, có vùng canh, chạy thoát được nếu Sức Chân đủ. Guardian vùng đầu chậm và dễ né.
-- Búa còn đập được NPC trộm và đá lăn.
+- Strange Egg on the mountain: occasionally a raw egg spawns already mutated (about 1/2,000, higher in deeper zones). It looks unlike any other raw egg, the whole zone can see it, and guardians chase harder while it is pushed. The owner accepts that players will server-hop to hunt it [DECIDED: leave it].
+- A mutated egg starts at Divine; size hits to max turn it Mutated. A mutated egg bought from the shop cannot break; a Miss only costs the hit.
+- Shop eggs go straight to the pen, need no pushing, and are smashed like any egg.
+- Each egg is sold for 14 days and then removed forever; never sold again. On holidays a special egg replaces it and comes with an event zone.
+- A 12-pet page: Raw 1, Rare 3, Epic 2, Legendary 2, Mythic 1, Divine 1, Mutated 2. Completing it gives a permanent badge. Missed slots stay empty forever, with the date.
+- Limited pets take their base income from the owner's deepest zone, fixed at hatch time; limited eggs must be hatched before the run ends.
+- The shop shows the next egg as a silhouette with a countdown. One free egg per run through a quest.
+- Robux also sells utilities: ×2 training, ×2 cash, ×2 luck server-wide, extra incubator, VIP.
 
----
+### [OPEN]
 
-## 11. Chơi một mình [CHỐT yêu cầu, chi tiết ĐỀ XUẤT]
-
-Không phần nào của vòng chơi cần người khác: guardian, đá lăn, NPC trộm nhắm vào trứng bị thả, NPC đẩy trứng trên cùng đường, sự kiện hẹn giờ (mưa trứng, báo động Phôi Lạ), máy tập trong lúc chờ ấp.
-
-Vì đẩy trứng không còn vật lý, đoạn lên núi vui hay không là nhờ guardian, chướng ngại, búa và lựa chọn đường. Khi chơi một mình hai thứ đầu phải được làm kỹ.
-
----
-
-## 12. Cập nhật về sau [ĐỀ XUẤT]
-
-Từ rẻ tới đắt: trứng giới hạn mỗi 2 tuần → biến thể màu mới (nhân lên mọi pet đã có) → búa, đe mới → vùng sự kiện → vùng mới cuối nhánh → thế giới mới.
-
-Phải làm đúng từ đầu: nội dung nằm trong bảng dữ liệu, không viết cứng trong code; pet ghép từ bộ phận (thân, tai, sừng, cánh, màu) để một trang 12 con chỉ là một bảng màu cộng 2–3 bộ phận mới.
+- Whether gifted eggs take their base income from the receiver's zone or the giver's. By receiver, a newcomer gets 50 permanently weak pets, which contradicts "progress fast". Claude suggests the giver's.
+- Whether non-paying players can earn more limited eggs through quests.
 
 ---
 
-## 13. Quy định Roblox (phải kiểm tra lại trước khi phát hành)
+## 10. Hammer, PvP, guardians
 
-- Vật phẩm ngẫu nhiên trả bằng Robux phải công khai tỉ lệ, kể cả tỉ lệ ra phôi đột biến, và phải tắt ở những nước cấm.
-- Tặng trong game thường cần người nhận ở cùng server, hoặc phải lưu quà chờ nhận.
+### [DECIDED]
+
+- Players **always have a hammer** and use it to **hit each other**.
+- **Guardians cannot be hit.**
+- No newcomer protection zone is needed: tier 1 eggs are junk and not worth stealing.
+
+### [PROPOSED]
+
+- Hitting a player: knockback, about 1 second stun, the egg detaches. No health, nobody dies.
+- Eggs never break from being hit.
+- Hammer cooldown about 2 seconds; 3 seconds of immunity after being hit; the plaza and pens are safe zones.
+- All hammers knock back equally; better hammers differ only in smashing odds.
+- Guardians patrol the whole zone, telegraph attacks about 1 second ahead, have a leash range, and can be outrun with enough Leg Power. First-zone guardians are slow and easy to dodge.
+- The hammer also hits NPC thieves and breaks rolling rocks.
 
 ---
 
-## 14. Rủi ro đã biết
+## 11. Solo play [requirement DECIDED, details PROPOSED]
 
-- Đẩy trứng giờ chỉ là đi chậm với quả trứng dính trước mặt. Nếu guardian và chướng ngại nhạt thì đoạn lên núi thành đi bộ chờ.
-- Không có rebirth nên tiền chỉ tăng một chiều; cần đủ chỗ tiêu, không thì người chơi lâu mua hết mọi thứ.
-- Một người làm: nhịp 12 pet mỗi 2 tuần chỉ khả thi nếu pet ghép từ bộ phận. Nên chuẩn bị sẵn 3 đợt trước khi mở game.
-- Nhảy server săn Phôi Lạ (đã chấp nhận).
-- Trứng ×100 trên trời: chưa quy định treo ở đâu khi có nhiều quả, và giữ thế nào khi chủ thoát game.
+No part of the loop needs another person: guardians, rolling rocks, NPC thieves that go for dropped eggs, NPC pushers on the same routes, timed events (egg rain, Strange Egg alert), training while eggs incubate.
+
+Because pushing has no physics, the climb is only fun through guardians, hazards, hammers and route choice. In solo play the first two must be built carefully.
 
 ---
 
-## 15. Thứ tự làm
+## 12. Future updates [PROPOSED]
 
-1. Bản thử xám: một con dốc, hai gờ nghỉ, một guardian, một bot cầm búa, một quả trứng dính. Không vui thì dừng lại sửa.
-2. Đe: lên size, nhát cược, vỡ, jackpot, trứng to dần và nổ sang bậc.
-3. Ấp, nở, pet đẻ tiền, chuồng, bán và ghép.
-4. Máy tập chân, Sức Chân, hai vùng đầu.
-5. Shop, trứng giới hạn, Index.
-6. Các vùng còn lại, sự kiện, Phôi Lạ, bán hàng bằng Robux.
+Cheapest first: limited egg every 2 weeks → new color variant (multiplies every existing pet) → new hammers and anvils → event zone → new zone at a branch end → new world.
 
-Nên có một bản mô phỏng kinh tế (nhập tỉ lệ, giá, số giờ chơi) trước khi chốt con số.
+Get right from the start: content lives in data tables, not hard-coded; pets are assembled from parts (body, ears, horns, wings, colors) so a 12-pet page is one palette plus two or three new parts.
 
-## 16. Màn hình cần làm (theo `brick-sim-ui`)
+---
 
-HUD (tiền, Sức Chân, gợi ý yêu cầu của vùng), Đe (trứng ở giữa, thanh size, bảng tỉ lệ nhát kế, nút NỞ / ĐẬP, giá nhát búa), Nở trứng, Shop có banner trứng giới hạn và nút quà, Index (trang vùng và trang giới hạn), Máy tập và nâng búa, Bán và ghép pet, Cài đặt. Không có màn Rebirth.
+## 13. Roblox rules (verify against current policy before launch)
+
+- Random items paid for with Robux must disclose their odds, including the mutated-egg chance, and must be disabled in countries that restrict them.
+- In-game gifting usually needs the receiver in the same server, or a stored pending gift.
+
+---
+
+## 14. Known risks
+
+- Pushing is now just walking slower with an egg attached. If guardians and hazards are bland, the climb becomes a wait.
+- Without rebirth, money only goes up; there must be enough sinks or long-time players buy everything.
+- Solo developer: 12 pets every 2 weeks is only feasible with part-based pets. Prepare 3 runs before launch.
+- Server-hopping for Strange Eggs (accepted).
+- The ×100 sky egg: no rule yet for where it hangs when several exist, or how it persists when its owner leaves.
+
+---
+
+## 15. Build order
+
+1. Grey-box test: one slope, two rest ledges, one guardian, one bot with a hammer, one attached egg. If it is not fun, stop and fix it.
+2. Anvil: size hits, gamble hit, Break, Jackpot, egg growing and popping into tiers.
+3. Incubate, hatch, pet income, pen, selling and fusing.
+4. Leg Machine, Leg Power, the first two zones.
+5. Shop, limited eggs, Index.
+6. Remaining zones, events, Strange Eggs, Robux store.
+
+Build an economy simulator (odds, prices, hours played) before locking numbers.
+
+## 16. Screens (per `brick-sim-ui`)
+
+HUD (money, Leg Power, zone requirement hint), Anvil (egg center stage, size bar, odds for the next hit, HATCH / SMASH buttons, hit cost), Hatch reveal, Shop with the limited egg banner and gift buttons, Index (zone pages and limited pages), Leg Machine and hammer upgrade, Sell and Fuse, Settings. There is no Rebirth screen.
