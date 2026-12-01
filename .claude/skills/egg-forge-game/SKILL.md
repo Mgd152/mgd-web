@@ -61,15 +61,27 @@ Zone base (proposed, accelerating): $1 → $10 → $250 → $15K → $2.5M per s
 - **The pop hit is the gamble**: when the egg is at full size, the next hit rolls tier up / miss / break / jackpot. The odds for that hit are always shown before the player commits.
 - Break and jackpot both rise with tier; miss shrinks.
 
-| Egg is at | Tier up | Miss | Break | Jackpot (proposed) |
-|---|---|---|---|---|
-| Raw | 65% | 23% | 10% | 2% |
-| Rare | 55% | 22% | 18% | 5% |
-| Epic | 42% | 20% | 30% | 8% |
-| Legendary | 28% | 15% | 45% | 12% |
-| Mythic | 15% | 5% | 60% | 20% |
+| Egg is at | Tier up | Miss | Break | Jackpot | Mega Jackpot (all proposed) |
+|---|---|---|---|---|---|
+| Raw | 65% | 22.9% | 10% | 2% | 0.1% |
+| Rare | 55% | 21.7% | 18% | 5% | 0.3% |
+| Epic | 42% | 19.4% | 30% | 8% | 0.6% |
+| Legendary | 28% | 14% | 45% | 12% | 1% |
+| Mythic | 15% | 3% | 60% | 20% | 2% |
 
-- Jackpot = jump two tiers. On the final Divine gamble a jackpot gives the rarer of the two Mutated pets.
+Mega Jackpot takes its share from Miss, so Break and Tier up are unchanged.
+
+| Egg is at | Jackpot reward | Mega Jackpot reward |
+|---|---|---|
+| Raw | jump 3 tiers (Legendary) | straight to Divine |
+| Rare | jump 3 tiers (Mythic) | straight to Divine |
+| Epic | straight to Divine | Divine at max size |
+| Legendary | straight to Divine | becomes Mutated |
+| Mythic | Divine at max size | becomes Mutated, guaranteed the rarer of the two pets |
+
+- Jackpot: egg flashes gold and pops through each tier in sequence. Mega Jackpot: white screen, rainbow text, server announcement.
+- Jackpots do not skip the economy: a Divine from a cheap zone is still a small income, because zone base dominates.
+- On the final Divine gamble a jackpot gives the rarer of the two Mutated pets.
 - With these odds roughly 1 raw egg in 14 survives to Divine. If size hits could also break (3 per tier) it would be about 1 in 2,600, which is why they are safe.
 - On break, show the silhouette of the pet that would have hatched flying away.
 - Anvils exist only at the summit.
