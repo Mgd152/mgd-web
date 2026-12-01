@@ -50,8 +50,10 @@ Income per second = zone base × tier multiplier (× color variant).
 | Epic | ×10 |
 | Legendary | ×40 |
 | Mythic | ×200 |
-| Divine | ×1,000 |
-| Mutated | ×2,000 |
+| Divine | ×5,000 |
+| Mutated | ×10,000 |
+
+Divine is deliberately a big step (25× Mythic) because few eggs survive to it; Mutated is always 2× Divine. A Divine from zone N is worth roughly an Epic from zone N+2, so cheap-zone Divines matter without beating deep zones.
 
 Zone base (proposed, accelerating): $1 → $10 → $250 → $15K → $2.5M per second. Show big numbers abbreviated (K, M, B, T, Qa).
 
