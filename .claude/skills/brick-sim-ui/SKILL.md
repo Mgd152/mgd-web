@@ -5,6 +5,8 @@ description: Build game UI in the glossy Roblox "simulator" style (hue-shifted c
 
 # Brick Simulator UI
 
+This skill is game-agnostic: it defines the look, not any game's rules. The template's content (egg names, pets, prices, the Rebirth panel) is sample data; a game's own plan decides which screens exist. The Rebirth recipe doubles as the generic "current ▶ next + requirement bar + confirm" upgrade panel.
+
 A working reference lives in `assets/template.html` (HUD + Shop + Settings + Index + Rebirth, fully interactive). **Start from it**: copy it, keep the token block, the `.tx` / `.btn` / `.hdr` / `.body` / `.scene` / `.sc` systems, the texture variables and the SVG icon sprite, then change content. Expected result: `references/screens/*.jpg`. Measurements, timings and the Roblox mapping: `references/style-spec.md`.
 
 ## The rules that make the look
