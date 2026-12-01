@@ -20,6 +20,31 @@ A working reference lives in `assets/template.html` (HUD + Shop + Settings + Ind
 9. **Panel anatomy.** Glossy header tab (inset 16px) with a 44px title, themed icon overlapping top-left, red square **X** overlapping top-right. Body: darker slab, 4px light inner rim, 9px hard drop. Optional icon+label category rail floating to the right of the panel.
 10. **Motion.** Panel flies in from the button that opened it (`scale(.2)` + `rotateY(30deg)` → overshoot → rest, 300ms), HUD blurs, wall fades 230ms, then content staggers in 26ms apart, header icon last. Close 130ms. Idle life everywhere: egg bobs, sunbursts rotate, rainbow border spins, "NEW!" pulses, ambient sparks rise.
 
+## Do not ship UI that looks AI-made
+
+These are the tells. If any is on screen, it is not done.
+
+| AI tell | Do this instead |
+|---|---|
+| Same-hue gradient (light blue → dark blue), or purple→blue on everything | Two different hues per gradient; each panel owns one hue family |
+| Soft blurred drop shadows, glassmorphism, translucent cards | Hard offset shadows (0 blur): lip, extrusion, 9px panel drop. Blur only for depth props and glows |
+| 1px borders, hairlines, subtle grey dividers | 2.5–3px edges in a dark shade of the fill; no divider lines at all, separate with color blocks |
+| Thin or regular-weight text, sentence case, grey secondary text | Weight 900, caps, white with stroke; secondary text is smaller or gold, never grey |
+| Plain text on a surface | Every word is stroked (`.tx`, `.tx-sm`, `.tx-lg`); key words gradient-filled |
+| Emoji or icon-font line icons | Chunky filled SVG icons with gradient, dark-hue stroke and a highlight |
+| Flat untextured surfaces | Glyph / tile / halftone / stripes on every colored surface, one layer |
+| Everything the same size in an even grid, all centered | Size shows importance: featured item taller, cards grow with rarity, one hero per screen |
+| Elements politely inside their boxes | Break the frame: header icon and X overlap corners, badges hang off edges, labels sit on borders, the pet row overlaps the egg |
+| Generous whitespace, 24px gaps, big rounded corners (12px+) | Tight 4–10px gaps, 4–8px radius, screen edges filled with HUD clusters |
+| Grey/black modal overlay | Saturated wall in the panel hue, colored glow, floating props |
+| Static screen; fade-only transitions | Idle motion everywhere, overshoot easing, fly-in from the opener, stagger, particles on hover |
+| Placeholder content ("Item 1", "$100", "Lorem") | Game-real content: `$572,831`, `57/100 XP`, `0.1%`, `6d 17h 02m 59s`, struck old price, "Best Deal!" |
+| Pastel or desaturated palette, tasteful restraint | Full saturation. If it looks loud, it is right |
+| One accent color | 4–6 saturated hues on screen at once, each with a job (green buy, red close, purple gift, gold value) |
+| Tailwind-looking buttons (pill, flat, hover darken) | Extruded brick with neon line; hover grows and washes white; press sinks |
+
+Self-check before showing anything: screenshot it, shrink it to thumbnail size, and ask "would this pass as a screenshot from a top Roblox simulator?" If the thumbnail reads as a web dashboard, the colors are too flat or the layout too airy.
+
 ## HUD layout (1280×720 stage, scaled to fit)
 
 - World behind: saturated sky, bright green checker ground, a few blurred colored blocks at the horizon.
