@@ -14,7 +14,7 @@ Decisions below were made with the owner and are settled unless marked **propose
 ## Core loop
 
 1. Slide down from the summit into a zone.
-2. Pick any raw egg, **push it uphill** by walking into it. Let go and it rolls back to the nearest rest ledge.
+2. Walk into any raw egg: it **attaches in front of you** and you push it uphill. No physics; the egg is welded to the pusher and moved by the server.
 3. At the summit, put it on an anvil and **smash**: it grows; at full size it pops into the next tier.
 4. Hatch now or keep smashing. Break = egg lost.
 5. Incubate in your pen, hatch, the pet earns money per second.
@@ -31,6 +31,16 @@ No rebirth. No free egg gifting or transfer between players.
 - Fast way down: slides from the summit to every unlocked zone.
 - Gating is physical: anyone may walk into any zone, but heavier eggs need more Leg Power ("Needs Leg Power 200"). No locked gates inside a world.
 - Expansion: append zones at the end of a branch (keep each branch ≤ 3 deep), a locked "???" path at every branch end, one empty **event plot** by the plaza, and **World 2** behind a portal unlocked by Index completion.
+
+## Pushing (no physics)
+
+- Touching a free egg attaches it to you (one egg per player). A button drops it; a dropped egg stays where it is.
+- While attached you move slower: speed depends on egg weight vs Leg Power, and drops further on slopes. Too little Leg Power = you barely move.
+- You cannot swing the hammer while pushing; drop the egg first.
+- Getting hit (player hammer, guardian, hazard) detaches the egg and the server slides it back to the nearest rest ledge. Whoever touches it next owns the push.
+- An egg belongs to whoever carries it through the summit gate.
+- Eggs are lost only when their pusher is knocked into a kill area (river, lava, void) while attached, or on the anvil.
+- Because position is server-set, teleport and speed cheats on eggs are not possible beyond normal character checks; still validate climb time per egg.
 
 ## Eggs and tiers
 
@@ -131,7 +141,7 @@ Paid random items need their odds disclosed, including the mutated-egg chance, a
 
 ## Open
 
-- Feel of pushing an egg uphill on a phone: prototype one grey slope with two ledges before anything else. If 30 seconds of that is not fun, rethink.
+- Pushing is now just walking slower with an egg attached, so the fun has to come from route choice, hazards, guardians and hammers. Prototype one grey slope with two ledges, one guardian and one bot with a hammer before anything else.
 - All numbers above marked proposed.
 - Where a ×100 sky egg hangs when several exist, and persistence when its owner leaves.
 - Number and names of launch zones.
