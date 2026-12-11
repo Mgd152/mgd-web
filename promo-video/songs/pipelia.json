@@ -4,8 +4,8 @@
   "cover": "assets/pipelia/cover.jpg",
   "title": "PIPELIA (SLOWED)",
   "artist": "MGD & MXZHPHXNK",
-  "start": 42.28,
-  "target": 20.0,
+  "start": 40.28,
+  "target": 22.0,
   "drop_at": 50.28,
   "bpm": 117.5,
   "particles": "leaves",
@@ -17,7 +17,7 @@
   "cta": "send me your funk",
   "pal": "#14020c,#b01060,#ff5ac8,#fff0fa",
   "bg_dim": 0.6,
-  "story": "0.9:6.4,4.4:7.0,8.0:9.0",
+  "story": "0.9:6.4,5.4:7.0,10.0:9.0",
   "score": 9.0,
-  "notes": "The owner's own unreleased song (mp3 and cover sent in chat). Owner: put the drop where the key goes up, around drop 3. Measured: the key rises a whole tone (G major / E minor -> A major / F# minor) at about 0:50, the bass comes in at 0:50.28; the owner heard the cut 0:42.3-1:02.3 and confirmed. Score 9.0 from the owner. Pink petals for the flowers on the cover."
+  "notes": "The owner's own unreleased song (mp3 and cover sent in chat). Owner: put the drop where the key goes up, around drop 3. Measured: the key rises a whole tone (G major / E minor -> A major / F# minor) at about 0:50, the bass comes in at 0:50.28; the owner heard the cut 0:42.3-1:02.3 and confirmed. Score 9.0 from the owner. Pink petals for the flowers on the cover. Owner then asked to start 2 s earlier with the drop unchanged: clip 0:40.3-1:02.3."
 }
