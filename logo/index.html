@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>MGD logo</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:pointer;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="MGD logo: green gothic letters between two wings made of leaves and thorns"></canvas>
+<script>
+/* MGD animated logo.
+   Everything is drawn as curves on one canvas: the letters are the outlines of New Rocker
+   (Pablo Impallari, SIL Open Font License); the thorn vines, leaf wings and rose are generated from splines.
+   Click or tap replays. ?export renders a fixed 1920x1080 frame and exposes renderAt(seconds). */
+(() => {
+'use strict';
+const W = 1920, H = 1080, DS = 4, TAU = Math.PI * 2;
+const Q = new URLSearchParams(location.search);
+const EXPORT = Q.has('export');
+const GLYPHS = ["M178.40-23.60L171.60-24.80L96-157.60L96-96.40Q96-71.60 97.60-54.80Q99.20-38 102.80-25.60Q106.40-13.20 112-3.80Q117.60 5.60 125.60 15.20Q116.80 12.80 110.20 10.40Q103.60 8 97.40 4.80Q91.20 1.60 84.60-3.20Q78-8 69.20-15.20Q63.60-5.60 57 2.60Q50.40 10.80 41.40 18Q32.40 25.20 20.80 31.20Q9.20 37.20-6.40 42Q5.60 30.40 16 15.80Q26.40 1.20 34.20-15.40Q42-32 46.60-49.60Q51.20-67.20 51.20-85.20Q51.20-102 47-117.60Q42.80-133.20 33.20-147.60Q52.80-185.20 52.80-214.80Q52.80-240 39.80-260.20Q26.80-280.40 2.80-297.60Q6.80-298.80 12-298.80Q20-298.80 29.80-297Q39.60-295.20 51.40-293.20Q63.20-291.20 77.20-289.40Q91.20-287.60 108-287.60Q112-287.60 115.80-287.60Q119.60-287.60 123.60-288Q120-285.20 117-280.80Q114-276.40 111.60-271.20Q109.20-266 107.80-260.40Q106.40-254.80 106.40-250L186-112.80L252.40-247.60Q247.60-261.60 241.40-271.20Q235.20-280.80 225.20-289.20Q228-288.40 230.40-288.40Q232.80-288.40 235.60-288.40Q249.20-288.40 264-289.40Q278.80-290.40 293.60-292.20Q308.40-294 322.40-296.20Q336.40-298.40 349.20-300.40Q337.20-292 329.80-282.20Q322.40-272.40 318.60-261.60Q314.80-250.80 313.40-239Q312-227.20 312-214.80Q312-199.60 317.20-183.20Q322.40-166.80 332.40-147.60Q325.20-134.80 319.40-115.60Q313.60-96.40 313.60-77.20Q313.60-56.40 321-38.40Q328.40-20.40 342.40-11.60Q334-7.20 325.60-1.40Q317.20 4.40 310 11Q302.80 17.60 297.20 24.40Q291.60 31.20 288.80 37.20Q286.80 31.20 281.80 24Q276.80 16.80 269.60 10Q262.40 3.20 254-2.60Q245.60-8.40 237.20-11.60Q243.60-17.20 247.40-26.40Q251.20-35.60 253-46.80Q254.80-58 255.40-70.80Q256-83.60 256-96.40L256-172","M572.80-194.40Q564.80-200 559.40-205.80Q554-211.60 550.40-218.40Q546.80-225.20 544.40-233.20Q542-241.20 540.40-250.80Q534.80-255.20 522.40-256.40Q510-257.60 497.20-257.60Q486.80-257.60 479.20-257.20Q471.60-256.80 466-256.80Q462.40-246.80 461.20-222.60Q460-198.40 460-167.20Q460-150.40 460.20-132.80Q460.40-115.20 460.60-98Q460.80-80.80 461-64.60Q461.20-48.40 461.20-34.40Q473.20-31.60 480.80-29.40Q488.40-27.20 495.60-25.80Q502.80-24.40 512-23.40Q521.20-22.40 536.40-21.60Q537.20-24.80 537.40-35.40Q537.60-46 537.60-60Q537.60-75.60 537.40-86Q537.20-96.40 536.40-106.80Q531.20-106.80 527.80-107.80Q524.40-108.80 519.80-110Q515.20-111.20 507.80-112.40Q500.40-113.60 488-114.40Q489.60-117.20 492-121.80Q494.40-126.40 496.80-131.60Q499.20-136.80 501-141.40Q502.80-146 503.60-149.20Q518.80-146 533.40-144.40Q548-142.80 561.20-142.80Q574.80-142.80 586-144.60Q597.20-146.40 604.80-150.80Q603.60-147.60 600.60-141.80Q597.60-136 594.40-129.40Q591.20-122.80 588.80-116.40Q586.40-110 586.40-105.20Q587.60-88.40 588.40-72.80Q589.20-57.20 590.20-44.60Q591.20-32 592-23.60Q592.80-15.20 594-12.80Q575.20-8.40 558.40 1Q541.60 10.40 519.20 29.20Q501.60 18.40 481.60 10.80Q461.60 3.20 442.20-2.60Q422.80-8.40 405-12.80Q387.20-17.20 374-21.60Q380.40-23.20 385-29.40Q389.60-35.60 392.60-44.80Q395.60-54 397.20-65.40Q398.80-76.80 398.80-88.40Q398.80-106.40 395-122.80Q391.20-139.20 384.40-147.60Q390.80-154 395-164.60Q399.20-175.20 401.60-187.40Q404-199.60 404.80-212.40Q405.60-225.20 405.60-236.40Q405.60-245.60 405.20-252.40Q404.80-259.20 404.40-262.80Q395.20-266 385.40-276Q375.60-286 370.80-297.60Q396.40-294.80 419.40-293.80Q442.40-292.80 462.80-292.80Q507.20-292.80 535.60-295.60Q564-298.40 579.60-298.40Q582.80-298.40 585.20-298.20Q587.60-298 589.60-297.60Q588-294 586.20-285.40Q584.40-276.80 582.40-266.20Q580.40-255.60 578.80-243.80Q577.20-232 575.80-221.80Q574.40-211.60 573.60-204Q572.80-196.40 572.80-194.40","M850.80-273.20Q852-254 854.20-241Q856.40-228 859.60-216.20Q862.80-204.40 867.20-191Q871.60-177.60 877.20-157.60Q873.20-149.60 870.20-137.40Q867.20-125.20 865-112Q862.80-98.80 861.80-86Q860.80-73.20 860.80-63.60Q860.80-56 861.40-48.80Q862-41.60 864-35.20Q840.80-30.80 823.60-15.40Q806.40 0 789.60 21.60Q757.20 7.60 714.60 1.80Q672-4 623.60-4Q628-6.40 634.80-13Q641.60-19.60 648-28.20Q654.40-36.80 659-46.20Q663.60-55.60 663.60-63.60Q663.60-71.60 663.40-81.60Q663.20-91.60 661.80-102Q660.40-112.40 657.40-122.20Q654.40-132 649.20-139.20Q653.60-144 656.40-153.80Q659.20-163.60 660.60-175.40Q662-187.20 662.40-199.80Q662.80-212.40 662.80-222.80Q662.80-235.60 660.80-244.80Q658.80-254 653.80-261.80Q648.80-269.60 640.20-277.20Q631.60-284.80 618.40-294.80Q646.80-294.80 669.40-295Q692-295.20 711.20-295.80Q730.40-296.40 747.20-297.80Q764-299.20 780.80-302Q793.20-294.40 812.40-286.40Q831.60-278.40 850.80-273.20M806-57.60Q806-66.40 807.20-81Q808.40-95.60 810.60-110.60Q812.80-125.60 815.80-138.80Q818.80-152 822.40-158.40Q819.60-166.40 816-178.60Q812.40-190.80 808.80-204.20Q805.20-217.60 802.40-231Q799.60-244.40 798.40-254.80Q792-254.80 782.20-254.20Q772.40-253.60 761-252.20Q749.60-250.80 738.20-248.60Q726.80-246.40 717.20-243.20Q716.40-225.20 716-201.80Q715.60-178.40 715.60-152Q715.60-126.40 716.60-98.20Q717.60-70 720-40Q724-38.80 730.60-37.20Q737.20-35.60 744.40-34Q751.60-32.40 758.60-31Q765.60-29.60 770.80-28.80Q776.40-38 786-45.60Q795.60-53.20 806-57.60"], GB = [-6.4, -302, 877.2, 42];
+
+/* ---------- small maths ---------- */
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, t0, d) => clamp((t - t0) / d);
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const outCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const inOutCubic = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outBack = (x, c1 = 1.55) => { x = clamp(x); const c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const growEase = x => { x = clamp(x); return lerp(x * x * (3 - 2 * x), 1 - Math.pow(1 - x, 3), .55); };
+const frac = x => x - Math.floor(x);
+
+/* ---------- timeline (seconds) ---------- */
+const T = { outline: .15, outlineDur: 1.25, fill: 1.25, fillDur: .9, wings: .3, crown: 1.25, flash: 2.3, sweepEvery: 5.2 };
+const CX = 960, CY = 590;
+
+/* ---------- canvas ---------- */
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const tmpC = document.createElement('canvas'), tctx = tmpC.getContext('2d');
+const bloomC = [0, 1, 2, 3, 4].map(() => document.createElement('canvas'));
+let S = 1, OX = 0, OY = 0, PW = 0, PH = 0, letterSprite = null;
+const toScene = c => c.setTransform(S, 0, 0, S, OX, OY);
+
+/* ---------- letters ---------- */
+const LK = 372 / (GB[2] - GB[0]), LTX = CX - (GB[0] + GB[2]) / 2 * LK, LTY = CY + 150 * LK;
+const LTOP = LTY - 302 * LK, LBOT = LTY + 42 * LK;
+const LM = new DOMMatrix([LK, 0, 0, LK, LTX, LTY]);
+const letters = GLYPHS.map(d => {
+  const p = new Path2D(); p.addPath(new Path2D(d), LM);
+  const subs = d.split(/(?=M)/).filter(s => s.trim()).map(sd => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); el.setAttribute('d', sd);
+    const q = new Path2D(); q.addPath(new Path2D(sd), LM);
+    return { p: q, el, raw: el.getTotalLength(), len: el.getTotalLength() * LK };
+  });
+  return { p, subs };
+});
+const allLetters = new Path2D(); letters.forEach(l => allLetters.addPath(l.p));
+
+/* ---------- vines: a spline centre line drawn as a tapered ribbon ---------- */
+function spline(P) {
+  const raw = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    const n = Math.max(6, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 1.5));
+    for (let j = 0; j < n; j++) {
+      const u = j / n, u2 = u * u, u3 = u2 * u;
+      raw.push([
+        .5 * (2 * p1[0] + (-p0[0] + p2[0]) * u + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u3),
+        .5 * (2 * p1[1] + (-p0[1] + p2[1]) * u + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u3)]);
+    }
+  }
+  raw.push(P[P.length - 1]);
+  const x = [raw[0][0]], y = [raw[0][1]];
+  let need = DS, px = raw[0][0], py = raw[0][1];
+  for (let i = 1; i < raw.length; i++) {
+    let dx = raw[i][0] - px, dy = raw[i][1] - py, d = Math.hypot(dx, dy);
+    while (d >= need) { px += dx / d * need; py += dy / d * need; x.push(px); y.push(py); dx = raw[i][0] - px; dy = raw[i][1] - py; d = Math.hypot(dx, dy); need = DS; }
+    need -= d; px = raw[i][0]; py = raw[i][1];
+  }
+  const n = x.length, tx = new Float32Array(n), ty = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = x[b] - x[a], dy = y[b] - y[a], d = Math.hypot(dx, dy) || 1;
+    tx[i] = dx / d; ty[i] = dy / d;
+  }
+  return { x, y, tx, ty, n, L: (n - 1) * DS };
+}
+let vineCount = 0;
+function makeVine(o) {
+  const v = Object.assign({ w0: 9, w1: 3, rootLen: 40, tipLen: 90, amp: 3, t0: 0, dur: 1.2, thorns: [], ph: (vineCount++) * 1.7 + .4 }, o, spline(o.pts));
+  v.grow = t => v.L * growEase(prog(t, v.t0, v.dur));
+  v.timeAt = s => { let a = 0, b = 1; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (v.L * growEase(m) < s) a = m; else b = m; } return v.t0 + v.dur * b; };
+  v.grad = ctx.createLinearGradient(v.x[0], v.y[0], v.x[v.n - 1], v.y[v.n - 1]);
+  (v.cols || ['#0c5a20', '#229c3c', '#86ec6c']).forEach((c, i, a) => v.grad.addColorStop(i / (a.length - 1), c));
+  return v;
+}
+const swayAt = (v, s, t) => v.amp * Math.pow(clamp(s / v.L), 1.35) * (Math.sin(t * 1.15 + v.ph - s * .006) + .45 * Math.sin(t * 2.05 + v.ph * 2.3 - s * .011));
+function at(v, s, t) {
+  const f = clamp(s / DS, 0, v.n - 1), i = Math.min(v.n - 2, Math.floor(f)), u = f - i;
+  let tx = lerp(v.tx[i], v.tx[i + 1], u), ty = lerp(v.ty[i], v.ty[i + 1], u); const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
+  const nx = -ty, ny = tx, sw = swayAt(v, s, t);
+  return { x: lerp(v.x[i], v.x[i + 1], u) + nx * sw, y: lerp(v.y[i], v.y[i + 1], u) + ny * sw, tx, ty, nx, ny };
+}
+const widthAt = (v, s, g) => lerp(v.w0, v.w1, Math.pow(clamp(s / v.L), .9))
+  * Math.pow(clamp((g - s) / v.tipLen), .7) * Math.pow(clamp(s / v.rootLen), .6) * (1 + .07 * Math.sin(s * .045 + v.ph));
+function ribbon(v, t, g, off, wk) {
+  if (g <= .5) return false;
+  const Lx = [], Ly = [], Rx = [], Ry = [];
+  for (let s = 0; ; s += DS) {
+    if (s > g) s = g;
+    const f = at(v, s, t), w = widthAt(v, s, g) * .5, c = off * w, h = Math.max(.01, wk * w);
+    Lx.push(f.x + f.nx * (c + h)); Ly.push(f.y + f.ny * (c + h)); Rx.push(f.x + f.nx * (c - h)); Ry.push(f.y + f.ny * (c - h));
+    if (s >= g) break;
+  }
+  ctx.beginPath(); ctx.moveTo(Lx[0], Ly[0]);
+  for (let i = 1; i < Lx.length; i++) ctx.lineTo(Lx[i], Ly[i]);
+  for (let i = Rx.length - 1; i >= 0; i--) ctx.lineTo(Rx[i], Ry[i]);
+  ctx.closePath(); return true;
+}
+function paintVine(v, t) {
+  const g = v.grow(t);
+  if (!ribbon(v, t, g, 0, 1)) return;
+  ctx.fillStyle = v.grad; ctx.fill();
+  if (v.w0 > 4.5) {
+    ribbon(v, t, g, v.lit * -.5, .5); ctx.fillStyle = 'rgba(0,30,8,.5)'; ctx.fill();
+    ribbon(v, t, g, v.lit * .46, .2); ctx.fillStyle = 'rgba(226,255,206,.62)'; ctx.fill();
+  }
+  for (const th of v.thorns) {
+    if (th.s > g) continue;
+    const pop = outBack(clamp((g - th.s) / 46), 2.2); if (pop <= 0) continue;
+    const f = at(v, th.s, t), w = widthAt(v, th.s, g) * .5, sd = th.side;
+    const bx = f.x + f.nx * sd * w * .7, by = f.y + f.ny * sd * w * .7, len = th.len * pop, hb = th.base * .5 * Math.min(1, pop);
+    const ox = f.nx * sd, oy = f.ny * sd, c = Math.cos(th.hook), sn = Math.sin(th.hook);
+    const tipx = bx + (ox * c - f.tx * sn) * len, tipy = by + (oy * c - f.ty * sn) * len;
+    const gr = ctx.createLinearGradient(bx, by, tipx, tipy); gr.addColorStop(0, '#1c8f34'); gr.addColorStop(.6, '#74e26a'); gr.addColorStop(1, '#f4ffe6');
+    ctx.fillStyle = gr; ctx.beginPath();
+    ctx.moveTo(bx + f.tx * hb, by + f.ty * hb);
+    ctx.quadraticCurveTo(bx + f.tx * hb * .2 + ox * len * .42, by + f.ty * hb * .2 + oy * len * .42, tipx, tipy);
+    ctx.quadraticCurveTo(bx - f.tx * hb * 1.05 + ox * len * .34, by - f.ty * hb * 1.05 + oy * len * .34, bx - f.tx * hb, by - f.ty * hb);
+    ctx.closePath(); ctx.fill();
+  }
+}
+
+/* ---------- leaves ---------- */
+function leafShape(seed, o) {
+  const r = rng(seed), N = o.N + Math.floor(r() * 2), wid = o.wid * (.92 + r() * .16), bend = o.bend + (r() - .5) * .08, depth = o.depth;
+  const prof = u => wid * Math.pow(Math.sin(Math.PI * Math.pow(u, o.pw)), .9);
+  const by = u => bend * u * u;
+  const side = sgn => { const pts = []; const M = N * 7;
+    for (let j = 0; j <= M; j++) { const u = j / M, f = frac(u * N), env = smooth(u * 3) * smooth((1 - u) * 5);
+      if (j > 0 && j % 7 === 0 && j < M) pts.push([u, by(u) + sgn * prof(u)]);
+      pts.push([u, by(u) + sgn * prof(u) * (1 - depth * env * (1 - (j % 7 === 0 && j > 0 ? 0 : f)))]); }
+    return pts; };
+  const top = side(-1), bot = side(1);
+  const outline = new Path2D(), half = new Path2D(), veins = new Path2D(), mid = new Path2D();
+  outline.moveTo(0, 0); top.forEach(p => outline.lineTo(p[0], p[1])); bot.slice().reverse().forEach(p => outline.lineTo(p[0], p[1])); outline.closePath();
+  half.moveTo(0, 0); for (let j = 0; j <= 20; j++) half.lineTo(j / 20, by(j / 20)); bot.slice().reverse().forEach(p => half.lineTo(p[0], p[1])); half.closePath();
+  mid.moveTo(0, 0); for (let j = 1; j <= 20; j++) mid.lineTo(j / 20 * .97, by(j / 20 * .97));
+  for (let i = 1; i < N; i++) { const u0 = (i - .55) / N, u1 = Math.min(.97, (i + .25) / N);
+    for (const sgn of [-1, 1]) { veins.moveTo(u0, by(u0)); veins.quadraticCurveTo(lerp(u0, u1, .6), by(u0) + sgn * prof(u1) * .35, u1, by(u1) + sgn * prof(u1) * .8); } }
+  return { outline, half, veins, mid };
+}
+const ROSE_LEAF = [11, 23, 37, 41].map(k => leafShape(k, { N: 6, wid: .29, bend: 0, depth: .17, pw: .7 }));
+const FEATHER = [5, 19, 29, 43, 53].map(k => leafShape(k, { N: 9, wid: .135, bend: .13, depth: .1, pw: .62 }));
+const unitGrad = (...c) => { const g = ctx.createLinearGradient(0, 0, 1, 0); c.forEach((k, i) => g.addColorStop(i / (c.length - 1), k)); return g; };
+const GREENS = [
+  { fill: unitGrad('#05360f', '#12802c', '#52d64c'), vein: 'rgba(214,255,190,.4)', edge: 'rgba(170,250,140,.5)' },
+  { fill: unitGrad('#073f14', '#1d9a36', '#7cec60'), vein: 'rgba(226,255,200,.42)', edge: 'rgba(196,255,160,.55)' },
+  { fill: unitGrad('#04321c', '#0e7c40', '#3fd682'), vein: 'rgba(200,255,220,.4)', edge: 'rgba(150,250,190,.5)' },
+  { fill: unitGrad('#235f10', '#62b82a', '#d8ff8c'), vein: 'rgba(246,255,214,.45)', edge: 'rgba(232,255,170,.6)' }];
+function paintLeaf(x, y, ang, size, p, shape, col, under) {
+  if (p <= 0) return;
+  const sc = size * outBack(p, 1.7);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc * lerp(.3, 1, smooth(p)));
+  if (under) { ctx.strokeStyle = 'rgba(0,16,4,.7)'; ctx.lineWidth = 5 / sc; ctx.lineJoin = 'round'; ctx.stroke(shape.outline); }
+  ctx.fillStyle = col.fill; ctx.fill(shape.outline);
+  ctx.fillStyle = 'rgba(0,24,6,.26)'; ctx.fill(shape.half);
+  ctx.lineCap = 'round'; ctx.strokeStyle = col.vein; ctx.lineWidth = .9 / sc; ctx.stroke(shape.veins);
+  ctx.lineWidth = 1.5 / sc; ctx.stroke(shape.mid);
+  ctx.strokeStyle = col.edge; ctx.lineWidth = .8 / sc; ctx.stroke(shape.outline);
+  ctx.restore();
+}
+
+/* ---------- wings: a thorned leading edge with two rows of leaves for feathers ---------- */
+const R0 = rng(20261211);
+const WING = { x: 118, y: 40, base: -1.02, sc: .8 };
+const lead = makeVine({ t0: T.wings, dur: 1.15, w0: 12, w1: 3.4, rootLen: 10, tipLen: 64, amp: 1.6, lit: -1,
+  pts: [[0, 0], [22, -50], [62, -98], [120, -130], [182, -138], [232, -120], [262, -86], [270, -54]] });
+for (let s = 30, i = 0; s < lead.L - 26; s += 30 + R0() * 12, i++) lead.thorns.push({ s, side: -1, len: lerp(25, 13, s / lead.L) + R0() * 4, base: 12, hook: .42 + R0() * .2 });
+const feathers = [];
+for (let i = 0; i < 10; i++) { const u = lerp(.1, 1, i / 9);
+  feathers.push({ s: lead.L * u, u, row: 0, ang: lerp(1.5, .5, Math.pow(u, .85)), size: lerp(92, 156, Math.pow(u, .8)), shape: FEATHER[i % 5], col: GREENS[i % 3 === 1 ? 2 : 0] }); }
+for (let i = 0; i < 8; i++) { const u = lerp(.16, .93, i / 7);
+  feathers.push({ s: lead.L * u, u, row: 1, ang: lerp(1.42, .42, Math.pow(u, .85)), size: lerp(52, 88, Math.pow(u, .8)), shape: FEATHER[(i + 2) % 5], col: GREENS[i % 4 === 2 ? 3 : 1] }); }
+function wingPose(t) {
+  const open = prog(t, T.wings, 1.75), k = t - T.flash;
+  return { rot: (1 - outBack(open, 1.15)) * -.62 + (k > 0 ? -.11 * Math.exp(-k * 2.6) * Math.sin(k * 8.5) : 0) + .028 * Math.sin(t * 1.05) * smooth(prog(t, T.flash, 1.2)),
+    sc: lerp(.78, 1, outCubic(open)) };
+}
+function paintWing(side, t) {
+  const g = lead.grow(t); if (g <= 0) return;
+  const pose = wingPose(t);
+  ctx.save(); ctx.translate(CX + side * WING.x, CY + WING.y); ctx.scale(side * pose.sc * WING.sc, pose.sc * WING.sc); ctx.rotate(pose.rot + WING.base);
+  for (const row of [0, 1]) for (const f of feathers) {
+    if (f.row !== row || f.s > g) continue;
+    const q = at(lead, f.s, t), ripple = .04 * Math.sin(t * 1.35 - f.u * 3.2 + row) + .018 * Math.sin(t * 2.6 - f.u * 5);
+    const p = prog(t, lead.timeAt(f.s) + .04 + row * .14, .75);
+    paintLeaf(q.x, q.y, f.ang + ripple + (1 - outCubic(p)) * -.9, f.size, p, f.shape, f.col, true);
+  }
+  paintVine(lead, t);
+  ctx.restore();
+}
+
+/* ---------- flourish under the letters ---------- */
+const FL_Y = LBOT + 26;
+const flourish = [-1, 1].map(sd => { const v = makeVine({ t0: 1.45, dur: .95, w0: 4.4, w1: 1.1, rootLen: 6, tipLen: 50, amp: 2, lit: sd,
+    pts: [[0, 0], [30, 6], [72, 5], [112, -4], [140, -18], [148, -34], [139, -42], [130, -35]].map(p => [CX + sd * p[0], FL_Y + p[1]]) });
+  for (let s = 28; s < v.L - 44; s += 27 + R0() * 8) v.thorns.push({ s, side: sd, len: 7, base: 5, hook: .5 });
+  return v; });
+const drops = [[Math.PI / 2, 32, 0], [Math.PI / 2 - .95, 19, 1], [Math.PI / 2 + .95, 19, 2]];
+
+/* ---------- rose crown ---------- */
+const ROSE = { x: CX, y: LTOP - 34, R: 36, t0: T.crown + .15, ph: .7 };
+{ const r = rng(31);
+  ROSE.layers = [{ n: 5, R: 1, hw: .66 }, { n: 5, R: .8, hw: .54 }, { n: 4, R: .615, hw: .46 }, { n: 3, R: .45, hw: .38 }, { n: 3, R: .29, hw: .27 }]
+    .map(l => Object.assign({ a0: r() * TAU, pet: Array.from({ length: l.n }, () => ({ da: (r() - .5) * .28, k: .93 + r() * .14, hk: .9 + r() * .2, nt: (r() - .5) * .5 })) }, l)); }
+const CROWN = [[-1.5708, 74, 0, 0], [-1.5708 - .62, 64, 1, .08], [-1.5708 + .62, 64, 2, .08], [-1.5708 - 1.3, 54, 3, .16], [-1.5708 + 1.3, 54, 1, .16]];
+const ROSE_STOPS = [[0, '#04200a'], [.38, '#1a6e30'], [.68, '#86d77c'], [.9, '#e4ffd8'], [1, '#ffffff']];
+function petalPath(c, R, hw, nt) {
+  c.beginPath(); c.moveTo(0, 0);
+  c.bezierCurveTo(R * .16, -hw * .92, R * .62, -hw * 1.3, R * .93, -hw * .56);
+  c.bezierCurveTo(R * 1.05, -hw * .28, R * 1.04, -hw * .08 + hw * nt * .2, R * .975, hw * nt * .3);
+  c.bezierCurveTo(R * 1.05, hw * .1 + hw * nt * .2, R * 1.05, hw * .3, R * .93, hw * .56);
+  c.bezierCurveTo(R * .62, hw * 1.3, R * .16, hw * .92, 0, 0); c.closePath();
+}
+function paintRoseBody(c, o, R, b, px) {
+  const ps = outBack(clamp(b / .45), 1.4);
+  c.fillStyle = '#157a2c';
+  for (let i = 0; i < 5; i++) { c.save(); c.rotate(o.ph + i * TAU / 5 + .3); c.scale(ps, ps); c.beginPath(); c.moveTo(0, -R * .2);
+    c.quadraticCurveTo(R * .75, -R * .24, R * 1.26, 0); c.quadraticCurveTo(R * .75, R * .24, 0, R * .2); c.closePath(); c.fill(); c.restore(); }
+  o.layers.forEach((l, i) => {
+    const p = clamp((b - (4 - i) * .085) / .62); if (p <= 0) return;
+    const sc = outBack(p, 1.35), tw = (1 - outCubic(p)) * -1.5;
+    l.pet.forEach((pe, j) => {
+      const Rr = R * l.R * pe.k, hw = R * l.hw * pe.hk;
+      c.save(); c.rotate(l.a0 + j * TAU / l.n + pe.da + tw); c.scale(sc, sc);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, Rr * 1.04); ROSE_STOPS.forEach(s => g.addColorStop(s[0], s[1]));
+      petalPath(c, Rr, hw, pe.nt);
+      c.shadowColor = 'rgba(0,22,6,.85)'; c.shadowBlur = R * .2 * px; c.fillStyle = g; c.fill();
+      c.shadowColor = 'transparent'; c.shadowBlur = 0;
+      const rg = c.createRadialGradient(0, 0, Rr * .62, 0, 0, Rr * 1.02); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(1, 'rgba(255,255,255,.8)');
+      c.strokeStyle = rg; c.lineWidth = Math.max(.8, R * .022); c.stroke();
+      c.restore();
+    });
+  });
+  const pc = clamp((b - .1) / .5); if (pc > 0) { c.save(); c.scale(outBack(pc), outBack(pc)); c.rotate(o.ph);
+    c.strokeStyle = 'rgba(4,40,12,.85)'; c.lineWidth = R * .05; c.lineCap = 'round'; c.beginPath();
+    for (let a = 0; a < TAU * 1.6; a += .2) { const rr = R * (.03 + .1 * a / (TAU * 1.6)); a === 0 ? c.moveTo(rr, 0) : c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } c.stroke();
+    c.strokeStyle = 'rgba(210,255,190,.55)'; c.lineWidth = R * .018; c.stroke(); c.restore(); }
+}
+function paintCrown(t) {
+  for (const [a, size, sh, d] of CROWN) paintLeaf(ROSE.x, ROSE.y + 6, a + .05 * Math.sin(t * 1.3 + sh * 2) * Math.sign(a + 1.5708 || 1), size, prog(t, T.crown + d, .8), ROSE_LEAF[sh], GREENS[sh === 0 ? 1 : sh === 3 ? 2 : 0], true);
+  const b = prog(t, ROSE.t0, 1.0); if (b <= 0) return;
+  ctx.save(); ctx.translate(ROSE.x, ROSE.y); ctx.rotate(.3 + .04 * Math.sin(t * 1.2) + (1 - outCubic(b)) * -.6);
+  if (b >= 1) {
+    if (!ROSE.sprite) { const half = Math.ceil(ROSE.R * 1.5 * S) + 4, sc = document.createElement('canvas'); sc.width = sc.height = half * 2;
+      const c = sc.getContext('2d'); c.translate(half, half); c.scale(S, S); paintRoseBody(c, ROSE, ROSE.R, 1, S); ROSE.sprite = sc; ROSE.half = half / S; }
+    ctx.drawImage(ROSE.sprite, -ROSE.half, -ROSE.half, ROSE.half * 2, ROSE.half * 2);
+  } else paintRoseBody(ctx, ROSE, ROSE.R, b, S);
+  ctx.restore();
+}
+
+/* ---------- air: fireflies, sparkles, drifting petals ---------- */
+const flies = Array.from({ length: 26 }, () => ({ x: 560 + R0() * 800, y: 300 + R0() * 520, r: 1.1 + R0() * R0() * 3, p1: R0() * TAU, p2: R0() * TAU, f: .5 + R0() * 1.6, vy: .05 + R0() * .09, off: R0(), in: .5 + R0() * 2.2,
+  col: ['#eaffb0', '#b8ff9a', '#ffffff', '#fff2a8', '#8dffb0'][Math.floor(R0() * 5)] }));
+const sparks = [[CX - 196, LBOT - 8, 12, 0], [CX + 200, LTOP + 6, 13, .1], [CX - 262, CY - 232, 9, .22], [CX + 266, CY - 236, 9, .3], [CX, FL_Y + 44, 8, .4]]
+  .map(([x, y, r, d]) => ({ x, y, r, d, ph: R0() * 6, per: 3.2 + R0() * 2.6 }));
+const petals = Array.from({ length: 3 }, () => ({ per: 6.5 + R0() * 3, off: R0(), dx: (R0() - .5) * 180, ph: R0() * TAU, sz: 8 + R0() * 5 }));
+function star(x, y, r, a) {
+  if (a <= 0 || r <= .2) return; ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(a); ctx.fillStyle = '#f8fff0';
+  ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .08, -r * .08, r, 0); ctx.quadraticCurveTo(r * .08, r * .08, 0, r); ctx.quadraticCurveTo(-r * .08, r * .08, -r, 0); ctx.quadraticCurveTo(-r * .08, -r * .08, 0, -r); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, r * .16, 0, TAU); ctx.fill(); ctx.restore();
+}
+function paintFlies(t) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const f of flies) {
+    const u = frac(t * f.vy + f.off), a = prog(t, f.in, 1.2) * Math.sin(Math.PI * u) * Math.pow(.5 + .5 * Math.sin(t * f.f * 2 + f.p1), 1.6);
+    if (a < .01) continue;
+    const x = f.x + 28 * Math.sin(t * .33 + f.p1) + 11 * Math.sin(t * .9 + f.p2), y = f.y + 70 - u * 150 + 9 * Math.sin(t * .7 + f.p2);
+    ctx.globalAlpha = a * .9; ctx.fillStyle = f.col; ctx.beginPath(); ctx.arc(x, y, f.r, 0, TAU); ctx.fill();
+    ctx.globalAlpha = a * .22; ctx.beginPath(); ctx.arc(x, y, f.r * 3.2, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function paintAir(t) {
+  for (const s of sparks) {
+    const burst = prog(t, T.flash - .1 + s.d, .9), b = burst > 0 && burst < 1 ? Math.sin(Math.PI * burst) : 0;
+    const u = frac((t + s.ph) / s.per), tw = t > T.flash + 1.2 && u < .22 ? Math.sin(Math.PI * u / .22) : 0, k = Math.max(b * 1.25, tw);
+    star(s.x, s.y, s.r * k, k);
+  }
+  const st = T.flash + .8;
+  for (const p of petals) {
+    if (t < st + p.per * (1 - p.off)) continue;
+    const u = frac((t - st) / p.per + p.off), a = Math.sin(Math.PI * Math.pow(u, .6)); if (a <= .01) continue;
+    const x = ROSE.x + p.dx * u + 26 * Math.sin(u * 7 + p.ph), y = ROSE.y + 10 + u * 90 + u * u * 250;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(u * 5 + p.ph); ctx.scale(1, .55 + .45 * Math.sin(u * 9 + p.ph)); ctx.globalAlpha = a * .85;
+    const g = ctx.createLinearGradient(0, 0, p.sz, 0); g.addColorStop(0, '#5fc060'); g.addColorStop(1, '#f6fff0'); ctx.fillStyle = g;
+    petalPath(ctx, p.sz, p.sz * .5, 0); ctx.fill(); ctx.restore();
+  }
+}
+
+/* ---------- letters ---------- */
+function buildLetterSprite() {
+  const c = document.createElement('canvas'); c.width = PW; c.height = PH; const x = c.getContext('2d'); toScene(x);
+  const L = allLetters;
+  x.save(); x.shadowColor = 'rgba(0,10,3,.95)'; x.shadowBlur = 16 * S; x.fillStyle = '#04240c'; x.fill(L); x.fill(L); x.restore();
+  const g = x.createLinearGradient(0, LTOP, 0, LBOT);
+  g.addColorStop(0, '#f6ffea'); g.addColorStop(.2, '#bfff9e'); g.addColorStop(.5, '#4fe05a'); g.addColorStop(.8, '#159c3a'); g.addColorStop(1, '#075a20');
+  x.fillStyle = g; x.fill(L);
+  x.save(); x.clip(L); x.lineJoin = 'round';
+  x.strokeStyle = 'rgba(0,64,18,.28)'; x.lineWidth = 12; x.stroke(L);
+  x.strokeStyle = 'rgba(0,50,14,.42)'; x.lineWidth = 5; x.stroke(L);
+  const gl = x.createLinearGradient(CX - 300, LTOP - 20, CX + 120, LBOT); gl.addColorStop(0, 'rgba(255,255,255,.26)'); gl.addColorStop(.5, 'rgba(255,255,255,0)');
+  x.fillStyle = gl; x.fillRect(0, 0, W, H);
+  x.restore();
+  x.strokeStyle = 'rgba(248,255,238,.96)'; x.lineWidth = 1.4; x.lineJoin = 'round'; x.stroke(L);
+  return c;
+}
+const WU = [.42, -.908];
+function paintLetters(t) {
+  const pf = prog(t, T.fill, T.fillDur);
+  if (pf < 1) {
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#c4ffae'; ctx.lineWidth = 1.8;
+    letters.forEach((l, i) => {
+      const p = inOutCubic(prog(t, T.outline + i * .15, T.outlineDur)); if (p <= 0) return;
+      ctx.globalAlpha = 1 - smooth(pf) * .85;
+      for (const s of l.subs) { ctx.setLineDash([s.len * p, s.len * 2]); ctx.stroke(s.p); }
+      if (p < 1) { ctx.setLineDash([]); ctx.fillStyle = '#f8fff0';
+        for (const s of l.subs) { const q = s.el.getPointAtLength(s.raw * p); ctx.beginPath(); ctx.arc(q.x * LK + LTX, q.y * LK + LTY, 2.6, 0, TAU); ctx.fill(); } }
+    });
+    ctx.restore();
+  }
+  if (pf <= 0) return;
+  if (!letterSprite) letterSprite = buildLetterSprite();
+  if (pf >= 1) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(letterSprite, 0, 0); toScene(ctx); }
+  else {
+    const f = lerp(-220, 300, inOutCubic(pf)), soft = 80, ax = CX + WU[0] * (f - soft), ay = CY + WU[1] * (f - soft), bx = CX + WU[0] * f, by = CY + WU[1] * f;
+    tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalCompositeOperation = 'copy'; tctx.drawImage(letterSprite, 0, 0);
+    tctx.globalCompositeOperation = 'destination-in'; toScene(tctx);
+    const g = tctx.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    tctx.fillStyle = g; tctx.fillRect(-W, -H, W * 3, H * 3);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(tmpC, 0, 0); toScene(ctx);
+    ctx.save(); ctx.clip(allLetters); ctx.globalCompositeOperation = 'lighter';
+    const g2 = ctx.createLinearGradient(ax - WU[0] * 40, ay - WU[1] * 40, bx, by); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(.55, 'rgba(240,255,228,.75)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  /* a slow band of light crossing the letters now and then */
+  const u = (t - T.flash - .15) / T.sweepEvery, k = u < 0 ? -1 : frac(u) * T.sweepEvery / 1.25;
+  if (k >= 0 && k < 1) {
+    const cx = lerp(CX - 300, CX + 300, k); ctx.save(); ctx.clip(allLetters); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(cx - 60, 0, cx + 60, 40); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+}
+
+/* ---------- frame ---------- */
+function bloom() {
+  let src = cv;
+  bloomC.forEach(c => { const x = c.getContext('2d'); x.globalCompositeOperation = 'copy'; x.globalAlpha = 1; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'medium'; x.drawImage(src, 0, 0, c.width, c.height); src = c; });
+  for (let i = bloomC.length - 1; i > 0; i--) { const x = bloomC[i - 1].getContext('2d'); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .72; x.drawImage(bloomC[i], 0, 0, bloomC[i - 1].width, bloomC[i - 1].height); }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .22;
+  ctx.drawImage(bloomC[0], 0, 0, PW, PH); ctx.restore();
+}
+function render(t, fade) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PW, PH); toScene(ctx);
+  const hz = smooth(prog(t, .1, 2.2)) * (.86 + .14 * Math.sin(t * .8));
+  if (hz > 0) { const g = ctx.createRadialGradient(CX, CY - 40, 20, CX, CY - 40, 470); g.addColorStop(0, `rgba(26,120,44,${.34 * hz})`); g.addColorStop(.5, `rgba(8,56,22,${.17 * hz})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  paintFlies(t);
+  paintWing(-1, t); paintWing(1, t);
+  for (const v of flourish) paintVine(v, t);
+  for (const [a, size, sh] of drops) paintLeaf(CX, FL_Y - 2, a, size, prog(t, 1.4 + sh * .08, .7), ROSE_LEAF[sh], GREENS[sh ? 0 : 1], true);
+  paintLetters(t);
+  paintCrown(t);
+  paintAir(t);
+  bloom();
+  const fl = t > T.flash ? Math.pow(1 - prog(t, T.flash, .85), 2.2) : Math.pow(prog(t, T.flash - .12, .12), 2);
+  if (fl > .003) { ctx.save(); toScene(ctx); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(CX, CY - 40, 0, CX, CY - 40, 600);
+    g.addColorStop(0, `rgba(224,255,206,${.42 * fl})`); g.addColorStop(.4, `rgba(80,230,96,${.16 * fl})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (fade > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(fade); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PW, PH); ctx.globalAlpha = 1; }
+}
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let cw = Math.round(innerWidth * dpr), ch = Math.round(innerHeight * dpr);
+  if (cw > 2560) { ch = Math.round(ch * 2560 / cw); cw = 2560; }
+  cv.width = tmpC.width = PW = Math.max(2, cw); cv.height = tmpC.height = PH = Math.max(2, ch);
+  const safe = EXPORT ? [W, H] : [760, 520];
+  S = Math.min(PW / safe[0], PH / safe[1]); OX = PW / 2 - 960 * S; OY = PH / 2 - 540 * S;
+  bloomC.forEach((c, i) => { c.width = Math.max(2, PW >> (i + 1)); c.height = Math.max(2, PH >> (i + 1)); });
+  letterSprite = null; ROSE.sprite = null;
+}
+resize();
+let start = performance.now(), still = Q.has('t') ? +Q.get('t') : null;
+window.renderAt = (t, fade) => render(t, fade || 0);
+if (EXPORT || still !== null) { render(still === null ? 0 : still, 0); addEventListener('resize', () => { resize(); render(still || 0, 0); }); }
+else {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('resize', resize);
+  cv.addEventListener('click', () => { start = performance.now(); });
+  const loop = now => { render(reduce ? 6 : (now - start) / 1000, 0); if (!reduce) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+})();
+</script>
+</body>
+</html>
