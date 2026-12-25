@@ -1,0 +1,38 @@
+{
+  "slug": "teclas",
+  "track": "assets/teclas/full.wav",
+  "cover": "assets/teclas/cover.jpg",
+  "page": "template3d.html",
+  "layers": "assets/teclas",
+  "accent": "#b98cff",
+  "title": "COSMIC TECLAS (SLOWED)",
+  "artist": "DJ RAULIPUES, Akrai & -Prey",
+  "start": 0,
+  "target": 21.17,
+  "drop_at": 7.7,
+  "bpm": 124.725,
+  "stamp_off": 0,
+  "particles": "none",
+  "atmos": 1,
+  "sway": 1,
+  "energy": 1.4,
+  "glitch": false,
+  "cta": "send me your funk",
+  "pal": "#0a0714,#5a3fb0,#c4b0ff,#f6f2ff",
+  "bg_dim": 0.42,
+  "dots": 0,
+  "story": "0.9:5.9,3.85:6.8,7.70:8.3,11.55:9.0",
+  "score": 8.8,
+  "cam": {
+    "rest": 2,
+    "back": "space",
+    "echo": 0,
+    "shake": 1.25,
+    "fx": {
+      "impact": true,
+      "sky": true
+    }
+  },
+  "mbps": 22,
+  "notes": "Full slowed track (71 s, 320 kbps) sent by the owner. DROP = 0:07.70 (owner: 'drop doan tren 7 giay ay'), the first kick after the bass swell. 124.725 BPM. Score 8.8 from the owner; the steps before it are mine. Background: space only, dark and simple. Refused: a nebula with stars, chrome rails and a piano ('roi mat qua, can background toi hon, don gian hon'), then the piano as a whole ('bo ca piano, theo moi chu de cosmic thoi'). Later he asked for effects on it ('them hieu ung cho cosmic teclas'): cam.fx.sky (space.py) and cam.fx.impact, all from the drop on; draft sent 2026-12-25."
+}

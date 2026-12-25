@@ -23,7 +23,7 @@ const server = http.createServer((req, res) => {
   const url = `http://127.0.0.1:${server.address().port}/renderer/${opt('page', 'template.html')}${query ? '?' + query : ''}`;
   const browser = await chromium.launch({ args: ['--force-color-profile=srgb', '--font-render-hinting=none'] });
   const open = async () => {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: +opt('scale', 1) });
     page.on('pageerror', e => console.error('PAGE ERROR', e.message));
     page.on('console', m => { if (m.type() === 'error') console.error('console', m.text()); });
     await page.goto(url);

@@ -18,7 +18,11 @@ out = sys.argv[2] if len(sys.argv) > 2 else None
 pick = int(sys.argv[3]) if len(sys.argv) > 3 else None
 
 cands = []
-for r in json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'term': q, 'entity': 'song', 'limit': 25})))['results']:
+try:
+    apple = json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'term': q, 'entity': 'song', 'limit': 25})))['results']
+except ValueError:      # Apple sometimes answers 403 with an empty page
+    apple = []
+for r in apple:
     cands.append(('apple', r['trackName'], r['artistName'], r.get('collectionName', ''), r.get('releaseDate', '')[:10],
                   r['artworkUrl100'].replace('100x100bb', '3000x3000bb')))
 if not cands:

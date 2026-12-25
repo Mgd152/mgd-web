@@ -101,3 +101,8 @@ Công cụ chỉ nhân đôi các thông số thời gian của track hình (`st
 - `fetch_cover.py`: tìm và tải ảnh bìa từ Apple Music, dự phòng bằng Deezer.
 - `tiktok_patch.py`: (thử nghiệm) sửa thông số thời gian trong vỏ MP4 theo kiểu "60fps method".
 - `analyze_overview.py`: in độ mạnh từng giây và vẽ phổ kèm đường bass và treble của cả bài, để tìm drop và chọn đoạn cắt.
+
+
+## The newer look: `template3d.html`
+
+Presets with `"page": "template3d.html"` (levar, vandela, teclas, colar, cromatico). The background is chosen with `cam.back`: `letters`, `giant`, `fire`, `space` (`space.py`), `puppet` (`cut_puppet.py` / `cut_sheets.py`, `renderer/puppet.js`); effects with `cam.fx`; the ending with `cam.verdict` (`static`, `smash`, `slash`, `slam`, `burn`, `flip`, or none for the ink stamp). `render_fast.js` captures the frames about three times faster than `render.js` and is picked automatically. Helpers: `fetch_artists.py` (all main artists of a song), `underwater.py` (sound for the `static` ending), `tools/`. Songs, covers and everything cut out of covers stay in `assets/` and are not in this repository.

@@ -1,0 +1,32 @@
+{
+  "slug": "levar",
+  "track": "assets/levar/track.wav",
+  "cover": "assets/levar/cover.jpg",
+  "page": "template3d.html",
+  "layers": "assets/levar",
+  "accent": "#ff3f97",
+  "title": "VEM ME LEVAR (SLOWED)",
+  "artist": "Hwungii & Honjor",
+  "start": 8.41,
+  "target": 21.5,
+  "drop_at": 17.76,
+  "bpm": 115.546,
+  "stamp_off": 0,
+  "particles": "none",
+  "atmos": 1.3,
+  "sway": 1,
+  "energy": 1.3,
+  "glitch": false,
+  "cta": "send me your funk",
+  "pal": "#04303a,#1899b4,#86f1ff,#f2feff",
+  "bg_dim": 0.62,
+  "story": "0.9:6.3,5.2:7.1,9.35:8.8,13.5:9.3",
+  "score": 9.1,
+  "notes": "Apple preview (first 30 s of the slowed version). Score 9.1 from the owner; the steps before it are mine. 115.55 BPM. DROP = 0:17.76, the first bass hit after the two-beat rest at 0:16.72. The kicks from 0:09.48 are only the build-up: I first took them for the drop and the owner corrected it. The preview ends at 0:29.95, hence bars_out 1.86. First video on template3d.html (cover kept whole with a depth map on the head, lettering untouched, gentle camera, moving light). Owner: camera not too close, do not separate the lettering. Background: the title lettering from the cover, large behind the card (owner chose it over a painting, hair, liquid chrome).",
+  "dots": 0.3,
+  "bars_out": 1.86,
+  "cam": {
+    "rest": 2,
+    "back": "letters"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "colar",
+  "track": "assets/colar/full.wav",
+  "cover": "assets/colar/cover.jpg",
+  "page": "template3d.html",
+  "layers": "assets/colar",
+  "accent": "#ffb52e",
+  "title": "MONTAGEM COLAR",
+  "artist": "DJ FKU & KADXIRO",
+  "start": 0,
+  "target": 24.93,
+  "drop_at": 15.7,
+  "bpm": 130.0,
+  "stamp_off": 0,
+  "particles": "none",
+  "atmos": 1,
+  "sway": 1,
+  "energy": 1.5,
+  "glitch": false,
+  "cta": "send me your funk",
+  "pal": "#0d0618,#7a2fe0,#ffb84a,#fff3e0",
+  "bg_dim": 0.42,
+  "dots": 0,
+  "story": "0.9:5.8,4.3:6.4,8.314:7.3,15.70:8.7,19.39:9.1",
+  "score": 8.9,
+  "cam": {
+    "rest": 2,
+    "back": "puppet",
+    "center": [
+      0.5,
+      0.27
+    ],
+    "echo": 0,
+    "shake": 1.3,
+    "fx": {
+      "aura": true,
+      "glyphs": true,
+      "lines": true,
+      "echo": true,
+      "impact": true
+    },
+    "fire": [
+      "#1c0750",
+      "#6a1fe0",
+      "#c63cff",
+      "#ff9a5c",
+      "#fff0c8"
+    ],
+    "puppet": {
+      "name": "colar",
+      "y": 80
+    }
+  },
+  "mbps": 22,
+  "notes": "Full track (90 s, 320 kbps) sent by the owner; original version, DJ FKU. He asked for 25 s from 0:00 with the drop past second 15: DROP = 0:15.70 (gap at 0:14.75, pick-up at 0:15.24). 130 BPM. Score 8.9 from the owner; the steps before it are mine. Background: the cover's own figure (puppet.js, colar.puppet.json, colar.go.json). Owner: a head bob was refused twice ('thoi bo headbop di, lam animation cho jotaro la dc'), the effects are fine ('hieu ung on r'): aura, the cover's sound-effect letters, speed lines, manga impact frames, outline echo. He stays behind the card all the time ('cu de jotaro sau the di'): a leap in front of it on the drop was refused. Artist line corrected 2026-12-26 from 'DJ FKU' (all main artists, from Deezer's contributors)."
+}

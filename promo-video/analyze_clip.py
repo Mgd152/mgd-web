@@ -38,6 +38,7 @@ p.add_argument('--judge_img2', default='')               # a second pose (cut-ou
 p.add_argument('--judge_line', default='')               # what the character says (default: '<score>/10. trust me.')
 p.add_argument('--hook', default='rate this drop ↓')       # handwritten opening line, first ~2 s ('' = none)
 p.add_argument('--tier', default='')                     # title on the stamp; default from the score: SKIP / DECENT / REPLAY / PEAK
+p.add_argument('--stamp_off', type=float, default=0.15)   # when the stamp lands, in seconds after the verdict bar starts (0 = exactly on the beat)
 p.add_argument('--no_stamp_sfx', action='store_true')    # skip the signature stamp thud in the audio
 p.add_argument('--scene', default='')                    # scenery from the cover's world: garden (grass + hanging vines) | ''
 p.add_argument('--bg_fx', default='')                    # extra background effect: comma list of: blades (drifting katanas), snakes (gliding pale snakes), rings (gold rings), halo (corona + god rays behind the card), swords3d (real 3D longswords, three.js), glitch (scan band + neon glitch streaks on the hits), crystals (floating glass prisms), lightning (forked bolts on the hits), moon (pale moon), trails (light trails on the hits), butterflies (pale butterflies), pines (Christmas trees), chains (hanging chains), chains-x (taut chains crossing behind the card + one out of focus in the corner), slash (blade cuts of light on the hits)
@@ -65,13 +66,13 @@ p.add_argument('--model_tint', default='')                # hex colour to repain
 p.add_argument('--model_drive', type=float, default=0.0)  # seconds for the model (a car) to cross the frame; 0 = stays in place on a turntable
 p.add_argument('--model_float', type=float, default=1.0)  # 1 = the model floats weightlessly (the owner's choice); 0 = turntable
 p.add_argument('--model_at', default='')                  # 'y,size,spin,yaw,pitch' (world units; y = -3.3 is the lower third, size 5.2 fills the width)
-p.add_argument('--mids', type=float, default=0.65)       # strength of the non-bass hits (low-mids, snare, perc) in the reactions; bass and kick stay at full strength
+p.add_argument('--mids', type=float, default=0.0)        # strength of the non-bass hits (150-6000 Hz: snare, clap, melody) in the reactions. 0 = only the lows and the sub drive them (owner's rule, 2026-12-25; it was 0.65)
 p.add_argument('--bg_dim', type=float, default=1.0)      # background brightness (0.8 = a little darker)
 p.add_argument('--pal', default='')                      # manual palette override: deep,cool,hot,white (hex, comma separated)
 p.add_argument('--leaf_colors', default='')              # dark,mid,bright hex for the leaf motif
 p.add_argument('--bars_intro', type=int, default=1)
 p.add_argument('--bars_main', type=int, default=6)
-p.add_argument('--bars_out', type=int, default=2)
+p.add_argument('--bars_out', type=float, default=2)     # may be a fraction, e.g. when a 30 s preview ends early
 p.add_argument('--fps', type=int, default=60)
 p.add_argument('--title', default='TRAVESSIA')
 p.add_argument('--genre', default='BRAZILIAN FUNK')
@@ -164,7 +165,7 @@ if not a.no_stamp_sfx:
     sfx = (np.sin(2 * np.pi * 52 * tt_) * dec(0.16) + lp(rg.standard_normal(n), 400) * dec(0.09) * 0.9
            + bp(rg.standard_normal(n), 800, 4000) * dec(0.02) * 0.35 + lp(rg.standard_normal(n), 1800) * dec(0.22) * 0.12)
     sfx = sfx / np.abs(sfx).max() * 32767 * 0.85
-    at = int((scan_end + 0.15) * wsr); seg = wav[at:at + n]; seg += sfx[:len(seg), None]
+    at = int((scan_end + a.stamp_off) * wsr); seg = wav[at:at + n]; seg += sfx[:len(seg), None]
     wavfile.write(f'{OUT}/clip.wav', wsr, np.clip(wav, -32767, 32767).astype(np.int16))
     wavfile.write(f'{OUT}/stamp_sfx.wav', wsr, sfx.astype(np.int16))
 
@@ -209,7 +210,7 @@ def frame_at(arr2d):  # value of the STFT column nearest to each video frame's c
     idx = np.clip(np.searchsorted(tt, (np.arange(NF) + 0.5) / FPS), 0, arr2d.shape[-1] - 1)
     return arr2d[..., idx]
 low_db = 20 * np.log10(frame_at(S[(f >= 30) & (f < 150)].sum(0)) + 1e-6)
-lo_, hi_ = np.percentile(low_db, 25), np.percentile(low_db, 99.5)
+lo_, hi_ = np.percentile(low_db, 25), np.percentile(low_db, 99.5); lo_ = max(lo_, hi_ - 24)      # what lies more than 24 dB under the kicks is melody leaking down, not bass
 env_low = release(np.clip((low_db - lo_) / (hi_ - lo_), 0, 1) ** 1.3, 0.16)
 # percussive hits in the mids (snare / clap / perc): positive spectral flux, max within each video frame
 mid = (f >= 150) & (f < 6000)
@@ -244,10 +245,11 @@ spec = np.stack([release(spec[b], 0.12) for b in range(NBANDS)]).T          # fr
 
 # kicks: positive flux in the low band
 lf = np.maximum(0, np.diff(np.log1p(20 * low / np.percentile(low, 99)), prepend=0))
-pk, props = find_peaks(lf, height=0.08, distance=int(0.15 * SR / HOP))
+pk, props = find_peaks(lf, height=0.08, distance=int(0.15 * SR / HOP)); near = np.array([low[max(0, i - 4):i + 24].max() for i in pk]) > np.percentile(low, 99) * 0.10; pk, props = pk[near], {'peak_heights': props['peak_heights'][near]}      # a kick must really carry bass
 kt, ks = tt[pk], props['peak_heights']
 sel = (kt >= 0) & (kt < dur)
 kt, ks = kt[sel], np.clip(ks[sel] / np.percentile(ks[sel], 90), 0, 1)
+lv = np.array([low[max(0, i - 4):i + 24].max() for i in pk[sel]]) / np.percentile(low, 99); ks = ks * np.clip(lv / 0.45, 0, 1) ** 0.8      # a soft thump in a quiet passage counts as a soft one
 kicks = [[round(float(t), 4), round(float(s), 3)] for t, s in zip(kt, ks)]
 
 # ---------- palette from the cover ----------
@@ -342,7 +344,7 @@ feat = {
     'story': ([[float(x.split(':')[0]), float(x.split(':')[1])] for x in a.story.split(',')] + [[scan_end, a.score if a.score is not None else float(a.story.split(',')[-1].split(':')[1])]]) if a.story else None,
     'judge': bool(a.judge_crop or a.judge_img), 'judgeCut': bool(a.judge_img), 'judge2': bool(a.judge_img and a.judge_img2), 'judgeLine': a.judge_line,
     'scene': a.scene, 'bgDim': a.bg_dim, 'bgFx': a.bg_fx, 'model3d': bool(a.model), 'modelFloat': a.model_float, 'modelDrive': a.model_drive, 'modelTint': a.model_tint, 'modelAt': [float(v) for v in a.model_at.split(',')] if a.model_at else None, 'obj3dAlpha': a.obj3d_alpha, 'fxAlpha': a.fx_alpha, 'obj3dSoft': a.obj3d_soft, 'bgObjAt': [[float(v) for v in e.split(',')] for e in a.bg_obj_at.split(';')] if a.bg_obj_at else None, 'muffled': (muf_ if (a.muffled or a.mid_drive) else None), 'watermark': a.watermark, 'voiceAt': voice_at, 'voiceDur': voice_dur, 'voiceEnv': voice_env, 'dots': a.dots, 'judgeAt': a.judge_at, 'judgeOpen': a.judge_open, 'kick': a.kick, 'wobble': [float(x) for x in a.wobble.split(',')], 'stars': a.stars, 'bgObjs': len(bg_objs),
-    'hook': a.hook, 'tier': a.tier,
+    'hook': a.hook, 'tier': a.tier, 'stampOff': a.stamp_off,
     'fall': (a.fall == '1') or (a.fall == 'auto' and a.score is not None and float(a.score) < 6.5), 'mood': a.mood,
     'atmos': a.atmos, 'sway': a.sway, 'energy': a.energy, 'glitch': a.glitch,
     'react': dict(zip(['th', 'gain', 'pre'], map(float, a.react.split(',')))) if a.react else None,
