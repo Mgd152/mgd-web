@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Refresh data.json for mgdbrfunk.com.
+"""Refresh data.json and covers/ for mgdbrfunk.com, then run build.py to rewrite the page.
 
-Reads MGD's song table on kworb.net, adds up every version of each song
-(original, Slowed, Sped Up, ...), and reads monthly listeners from the Spotify
-artist page. If a source cannot be read, the old values are kept.
+Songs:    MGD's table on kworb.net, with every version of a song (Slowed, Sped Up, ...) added up.
+Releases: the newest EPs and singles listed for MGD on Apple Music (public iTunes lookup).
+Credits:  artist names as Spotify prints them in its public embed.
+Covers:   Apple Music, or Spotify when Apple does not have the song; saved here as WebP.
+If a source cannot be read, the old values are kept.
 """
-import datetime, html, json, pathlib, re, sys, urllib.request
+import datetime, html, io, json, math, pathlib, re, sys, unicodedata, urllib.request
 
 ARTIST = "3STYzv5CU439PuqKi0CCGf"
 KWORB = f"https://kworb.net/spotify/artist/{ARTIST}_songs.html"
 SPOTIFY = f"https://open.spotify.com/artist/{ARTIST}"
-PATH = pathlib.Path(__file__).resolve().parent.parent / "data.json"
+APPLE = "https://itunes.apple.com/lookup?id=1743113481&entity=album&limit=200&country=us"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PATH = ROOT / "data.json"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9"}
 
@@ -31,20 +35,121 @@ def kworb_rows(page):
     return rows
 
 
-def spotify_meta(track):
-    """Best effort: cover art and co-artists for a song we have not seen before."""
-    out = {"with": "", "cover": ""}
-    try:
-        page = get("https://open.spotify.com/track/" + track)
-        m = re.search(r'property="og:image" content="([^"]+)"', page)
-        if m:
-            out["cover"] = m.group(1).replace("ab67616d0000b273", "ab67616d00001e02")
-        m = re.search(r"song and lyrics by ([^|<]+?) \|", html.unescape(page))
-        if m:
-            out["with"] = ", ".join(a.strip() for a in m.group(1).split(",") if a.strip().upper() != "MGD")
-    except Exception as e:  # noqa: BLE001
-        print("spotify track lookup failed:", e)
-    return out
+def entity(path):
+    page = get("https://open.spotify.com/embed/" + path)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, flags=re.S)
+    return json.loads(m.group(1))["props"]["pageProps"]["state"]["data"]["entity"]
+
+
+def embed(track):
+    """What Spotify's public embed says about a track: its artists and its cover."""
+    e = entity("track/" + track)
+    art = sorted(e["visualIdentity"]["image"], key=lambda i: -i.get("maxWidth", 0))
+    return [a["name"] for a in e["artists"]], art[0]["url"] if art else ""
+
+
+def slug(title):
+    t = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "cover"
+
+
+def apple_albums():
+    rows = [r for r in json.loads(get(APPLE))["results"] if r.get("wrapperType") == "collection"]
+    out = []
+    for r in rows:
+        kind = "Single" if r["collectionName"].endswith(" - Single") else "EP" if r["collectionName"].endswith(" - EP") else "Album"
+        out.append({"title": re.sub(r" - (EP|Single)$", "", r["collectionName"]).strip(), "kind": kind,
+                    "artists": [a.strip() for a in re.split(r", | & ", r["artistName"])], "date": r["releaseDate"][:10],
+                    "tracks": r["trackCount"], "apple": r["collectionViewUrl"].split("?")[0],
+                    "art": re.sub(r"/\d+x\d+bb\.(jpg|png)$", "/1200x1200bb.jpg", r["artworkUrl100"])})
+    return sorted(out, key=lambda r: r["date"], reverse=True)
+
+
+def version(title, base):
+    """PIPELIA (Slowed) and PIPELIA - Slowed are both the Slowed version of PIPELIA."""
+    if title.strip().lower() == base.lower():
+        return "Original"
+    m = re.match(re.escape(base) + r"\s*(?:-\s*|[(\[])(.+?)[)\]]?$", title.strip(), flags=re.I)
+    return m.group(1) if m else title.strip()
+
+
+def track_list(release):
+    """The newest release track by track: from Spotify when its album link is known, else from Apple Music."""
+    base = release["title"]
+    if "/album/" in release.get("spotify", ""):
+        try:
+            rows = entity("album/" + release["spotify"].split("/album/")[1].split("?")[0])["trackList"]
+            return [{"name": version(t["title"], base), "seconds": round(t["duration"] / 1000),
+                     "url": "https://open.spotify.com/track/" + t["uri"].split(":")[-1], "on": "Spotify"} for t in rows]
+        except Exception as e:  # noqa: BLE001
+            print("spotify track list skipped:", e)
+    number = release["apple"].rstrip("/").split("/")[-1]
+    for country in ("us", "gb", "vn"):             # one store can list a new EP before its songs
+        rows = json.loads(get(f"https://itunes.apple.com/lookup?id={number}&entity=song&country={country}"))["results"]
+        rows = sorted((r for r in rows if r.get("wrapperType") == "track"), key=lambda r: (r.get("discNumber", 1), r.get("trackNumber", 0)))
+        if rows:
+            return [{"name": version(r["trackName"], base), "seconds": round(r["trackTimeMillis"] / 1000),
+                     "url": r["trackViewUrl"].replace("&uo=4", ""), "on": "Apple Music"} for r in rows]
+    return []
+
+
+def save_cover(url, name):
+    """Three sizes in covers/: <name>.webp at 1000 px, <name>-m.webp at 560 and <name>-s.webp at 256."""
+    if all((ROOT / f"covers/{name}{size}.webp").exists() for size in ("", "-m", "-s")):
+        return
+    from PIL import Image
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+        im = Image.open(io.BytesIO(r.read())).convert("RGB")
+    (ROOT / "covers").mkdir(exist_ok=True)
+    big = im if im.width <= 1000 else im.resize((1000, 1000), Image.LANCZOS)
+    big.save(ROOT / f"covers/{name}.webp", quality=80, method=6)
+    im.resize((560, 560), Image.LANCZOS).save(ROOT / f"covers/{name}-m.webp", quality=80, method=6)
+    im.resize((256, 256), Image.LANCZOS).save(ROOT / f"covers/{name}-s.webp", quality=82, method=6)
+
+
+def tint(name):
+    """A dark ground in the cover's leading colour: always lightness 0.3 in OKLCH, so white text stays readable."""
+    from PIL import Image
+    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    im = Image.open(ROOT / f"covers/{name}-s.webp").convert("RGB").resize((48, 48))
+    raw = im.tobytes()
+    bins = [[0.0, 0.0, 0.0] for _ in range(36)]
+    total = 0.0
+    for i in range(0, len(raw), 3):
+        r, g, b = (lin(c / 255) for c in raw[i:i + 3])
+        l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+        m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+        s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+        a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+        bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+        c = math.hypot(a, bb)
+        total += c
+        k = bins[int((math.atan2(bb, a) + math.pi) / (2 * math.pi) * 36) % 36]
+        k[0] += c * c; k[1] += a * c; k[2] += bb * c
+    best = max(range(36), key=lambda i: bins[i - 1][0] * 0.6 + bins[i][0] + bins[(i + 1) % 36][0] * 0.6)
+    near = [bins[(best + d) % 36] for d in (-1, 0, 1)]
+    h = math.atan2(sum(n[2] for n in near), sum(n[1] for n in near))
+    chroma = min(0.085, max(0.012, total / (len(raw) / 3) * 0.95))
+    while True:
+        a, b, light = chroma * math.cos(h), chroma * math.sin(h), 0.3
+        l, m, s = ((light + 0.3963377774 * a + 0.2158037573 * b) ** 3, (light - 0.1055613458 * a - 0.0638541728 * b) ** 3,
+                   (light - 0.0894841775 * a - 1.2914855480 * b) ** 3)
+        rgb = (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+               -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+        if min(rgb) >= -0.0005 or chroma < 0.005:
+            break
+        chroma *= 0.94
+    enc = lambda c: round(255 * (12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055))
+    return "#" + "".join(f"{max(0, min(255, enc(max(0, c)))):02x}" for c in rgb)
+
+
+def song_meta(base, track, albums):
+    """Credits, cover and colour for a song that is new to the list."""
+    people, art = embed(track)
+    name = slug(base)
+    match = [a for a in albums if a["title"].lower() == base.lower()]
+    save_cover(match[0]["art"] if match else art, name)
+    return {"title": base, "with": ", ".join(p for p in people if p.upper() != "MGD"), "cover": name, "tint": tint(name)}
 
 
 def main():
@@ -52,6 +157,26 @@ def main():
     before = json.dumps(data, sort_keys=True)
     today = datetime.date.today().isoformat()
     status = {}
+    albums = []
+
+    try:
+        albums = apple_albums()
+        fresh = [a for a in albums if a["date"] <= today and "INSTRUMENTAL" not in a["title"].upper()
+                 and any(p.upper() == "MGD" for p in a["artists"])][:5]
+        if len(fresh) < 5:
+            raise ValueError(f"only {len(fresh)} releases")
+        links = data.setdefault("spotify_links", {})   # direct Spotify links, by cover name; without one the page links to a search
+        releases = []
+        for a in fresh:
+            name = slug(a["title"])
+            save_cover(a.pop("art"), name)
+            releases.append({**a, "cover": name, **({"spotify": links[name]} if name in links else {})})
+        releases[0]["list"] = track_list(releases[0])
+        data["releases"] = releases
+        status["apple"] = f"ok, newest is {releases[0]['title']}"
+    except Exception as e:  # noqa: BLE001
+        status["apple"] = f"failed: {e}"[:200]
+        print("releases skipped:", e)
 
     try:
         page = get(KWORB)
@@ -67,9 +192,8 @@ def main():
             top_track = max(versions)[1]
             m = meta.get(base.lower())
             if m is None:
-                m = meta[base.lower()] = {"title": base, **spotify_meta(top_track)}
-            songs.append({"title": m.get("title", base), "with": m.get("with", ""), "versions": len(versions),
-                          "streams": sum(n for n, _ in versions), "track": top_track, "cover": m.get("cover", "")})
+                m = meta[base.lower()] = song_meta(base, top_track, albums)
+            songs.append({**m, "versions": len(versions), "streams": sum(n for n, _ in versions), "track": top_track})
         data["songs"] = songs
         data["total_streams"] = sum(n for _, n, _ in rows)
         data["tracks"] = len(rows)

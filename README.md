@@ -2,9 +2,17 @@
 
 The website at [mgdbrfunk.com](https://mgdbrfunk.com).
 
-- `index.html`, `hero.jpg`: the page.
-- `data.json`: the numbers the page shows (top 10 songs, total streams, monthly listeners).
-- `scripts/update.py`: rebuilds `data.json` from kworb.net and Spotify.
-- `.github/workflows/update.yml`: runs the script once a day and commits the result.
+- `index.html`: the page visitors get. It is written by a script, so do not edit it by hand.
+- `src/`: the page's source. `page.html` holds the text and structure, `page.css` the look, `page.js` the motion and the demo form.
+- `data.json`: what changes over time (newest releases, top 10 songs, monthly listeners).
+- `covers/`, `assets/`: cover art in three sizes; artwork, fonts and the waves traced from the artwork.
+- `scripts/update.py`: refreshes `data.json` and `covers/` from Apple Music, Spotify's public embed and kworb.net.
+- `scripts/build.py`: writes `index.html` from `src/` and `data.json`. Run it after changing either.
+- `.github/workflows/update.yml`: runs both once a day and commits the result, so a new EP shows up as the latest release by itself.
+
+By hand:
+
+- Spotify does not give the monthly listeners to the daily job. Change `monthly_listeners` in `data.json` when it has moved.
+- A new release links to a Spotify search until its album link is added to `spotify_links` in `data.json`, for example `"pipelia": "https://open.spotify.com/album/..."`. The name is the one used in `covers/`.
 
 Porkbun Static Hosting publishes every commit on `main`. The hosting was set up again on 31 Dec 2026 after the first plan lapsed; if the plan ever ends, the site needs GitHub Connect linked again (Porkbun, Static Hosting page, GitHub Connect, repository `mgd-web`, branch `main`).

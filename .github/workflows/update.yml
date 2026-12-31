@@ -13,14 +13,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh data.json
-        run: python3 scripts/update.py
-      - name: Commit if the numbers changed
+      - name: Read the newest songs, releases and covers
         run: |
-          if ! git diff --quiet -- data.json; then
+          python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow
+          python3 scripts/update.py
+      - name: Rebuild the page
+        run: python3 scripts/build.py
+      - name: Commit if anything changed
+        run: |
+          git add data.json index.html sitemap.xml covers
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data.json
             git commit -m "Update stats"
             git push
           fi

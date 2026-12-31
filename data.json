@@ -1,146 +1,268 @@
 {
- "updated": "2026-11-10",
+ "updated": "2026-12-31",
  "kworb_updated": "2026/10/15",
- "monthly_listeners": 1366034,
- "listeners_checked": "2026-11-10",
+ "monthly_listeners": 999600,
+ "listeners_checked": "2026-12-31",
  "total_streams": 135167602,
  "tracks": 50,
  "songs": [
   {
    "title": "VEM NO PIQUE",
    "with": "Hwungii, Itamar Mc",
+   "cover": "vem-no-pique",
+   "tint": "#2e2c38",
    "versions": 6,
    "streams": 84218525,
-   "track": "3GbduPQThq9KIJ9Ql3JEaR",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02cd4ff810982407e9b111fdc3"
+   "track": "3GbduPQThq9KIJ9Ql3JEaR"
   },
   {
    "title": "Biométrica Nolípta",
-   "with": "",
+   "with": "DJ Angeos",
+   "cover": "biometrica-nolipta",
+   "tint": "#501815",
    "versions": 5,
    "streams": 14417786,
-   "track": "2YPiNil6XvVRFEkQ6svhBW",
-   "cover": "https://i.scdn.co/image/ab67616d00001e020149686c84d9246b2e2fc33c"
+   "track": "2YPiNil6XvVRFEkQ6svhBW"
   },
   {
    "title": "VEM NO PIQUE 2",
    "with": "Hwungii, Itamar Mc",
+   "cover": "vem-no-pique-2",
+   "tint": "#312e25",
    "versions": 4,
    "streams": 8703482,
-   "track": "5trJ0fYvTlm8d0DWJnQmaX",
-   "cover": "https://i.scdn.co/image/ab67616d00001e029de4ce6e534fb9686257475f"
+   "track": "5trJ0fYvTlm8d0DWJnQmaX"
   },
   {
    "title": "Funk Do Basics",
    "with": "",
+   "cover": "funk-do-basics",
+   "tint": "#501912",
    "versions": 3,
    "streams": 5054888,
-   "track": "2HazHXgnYILlw6ePPCjvn3",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02269434aa4bc682bf1cfa4403"
+   "track": "2HazHXgnYILlw6ePPCjvn3"
   },
   {
    "title": "MONTAGEM BOYFRIEND",
    "with": "DJ KVNXD",
+   "cover": "montagem-boyfriend",
+   "tint": "#4c1c1a",
    "versions": 5,
    "streams": 3992438,
-   "track": "22Br96kE35UcXvI92adPQY",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02062e7942f49a3b285954d1dc"
+   "track": "22Br96kE35UcXvI92adPQY"
   },
   {
    "title": "MONTAGEM LUNAR ABYSS",
    "with": "NTRXBRST",
+   "cover": "montagem-lunar-abyss",
+   "tint": "#0d333b",
    "versions": 5,
    "streams": 3725552,
-   "track": "2chCt6kp9o87nynVPu2JwR",
-   "cover": "https://i.scdn.co/image/ab67616d00001e022de8974beaa50f37d7515508"
+   "track": "2chCt6kp9o87nynVPu2JwR"
   },
   {
    "title": "SEM VERGONHA?",
    "with": "",
+   "cover": "sem-vergonha",
+   "tint": "#332f06",
    "versions": 3,
    "streams": 3116254,
-   "track": "2KEanMN5FkYI1DYyOwkDUT",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02adf9618e85d3d64caea4894c"
+   "track": "2KEanMN5FkYI1DYyOwkDUT"
   },
   {
    "title": "Sinos De Natal",
    "with": "MXZHPHXNK",
+   "cover": "sinos-de-natal",
+   "tint": "#452220",
    "versions": 3,
    "streams": 2003228,
-   "track": "5IYh0hX2MpnAeV5Na5VEqg",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02883ef649e2fbcb7b9a7fd08f"
+   "track": "5IYh0hX2MpnAeV5Na5VEqg"
   },
   {
    "title": "Una Mas Funk",
-   "with": "",
+   "with": "KhangMxne, HITEXODUS",
+   "cover": "una-mas-funk",
+   "tint": "#441c3e",
    "versions": 3,
    "streams": 1956033,
-   "track": "7FPqKePJ8SwUyMqjHeiGHR",
-   "cover": "https://i.scdn.co/image/ab67616d00001e024d146f1e12e1c39ea3f372d3"
+   "track": "7FPqKePJ8SwUyMqjHeiGHR"
   },
   {
    "title": "DON POLLO FUNK",
    "with": "",
+   "cover": "don-pollo-funk",
+   "tint": "#382d01",
    "versions": 3,
    "streams": 1720311,
-   "track": "7sxo0c9vaahfOvhnQtwyTz",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02df17995a2bfb8e2df65628a5"
+   "track": "7sxo0c9vaahfOvhnQtwyTz"
   }
  ],
  "meta": {
   "vem no pique": {
    "title": "VEM NO PIQUE",
    "with": "Hwungii, Itamar Mc",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02cd4ff810982407e9b111fdc3"
+   "cover": "vem-no-pique",
+   "tint": "#2e2c38"
   },
   "biométrica nolípta": {
    "title": "Biométrica Nolípta",
-   "with": "",
-   "cover": "https://i.scdn.co/image/ab67616d00001e020149686c84d9246b2e2fc33c"
+   "with": "DJ Angeos",
+   "cover": "biometrica-nolipta",
+   "tint": "#501815"
   },
   "vem no pique 2": {
    "title": "VEM NO PIQUE 2",
    "with": "Hwungii, Itamar Mc",
-   "cover": "https://i.scdn.co/image/ab67616d00001e029de4ce6e534fb9686257475f"
+   "cover": "vem-no-pique-2",
+   "tint": "#312e25"
   },
   "funk do basics": {
    "title": "Funk Do Basics",
    "with": "",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02269434aa4bc682bf1cfa4403"
+   "cover": "funk-do-basics",
+   "tint": "#501912"
   },
   "montagem boyfriend": {
    "title": "MONTAGEM BOYFRIEND",
    "with": "DJ KVNXD",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02062e7942f49a3b285954d1dc"
+   "cover": "montagem-boyfriend",
+   "tint": "#4c1c1a"
   },
   "montagem lunar abyss": {
    "title": "MONTAGEM LUNAR ABYSS",
    "with": "NTRXBRST",
-   "cover": "https://i.scdn.co/image/ab67616d00001e022de8974beaa50f37d7515508"
+   "cover": "montagem-lunar-abyss",
+   "tint": "#0d333b"
   },
   "sem vergonha?": {
    "title": "SEM VERGONHA?",
    "with": "",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02adf9618e85d3d64caea4894c"
+   "cover": "sem-vergonha",
+   "tint": "#332f06"
   },
   "sinos de natal": {
    "title": "Sinos De Natal",
    "with": "MXZHPHXNK",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02883ef649e2fbcb7b9a7fd08f"
+   "cover": "sinos-de-natal",
+   "tint": "#452220"
   },
   "una mas funk": {
    "title": "Una Mas Funk",
-   "with": "",
-   "cover": "https://i.scdn.co/image/ab67616d00001e024d146f1e12e1c39ea3f372d3"
+   "with": "KhangMxne, HITEXODUS",
+   "cover": "una-mas-funk",
+   "tint": "#441c3e"
   },
   "don pollo funk": {
    "title": "DON POLLO FUNK",
    "with": "",
-   "cover": "https://i.scdn.co/image/ab67616d00001e02df17995a2bfb8e2df65628a5"
+   "cover": "don-pollo-funk",
+   "tint": "#382d01"
   }
  },
  "sources": {
+  "apple": "ok, newest is PIPELIA",
   "kworb": "ok, 50 tracks",
   "spotify": "failed: monthly listeners not found"
- }
+ },
+ "spotify_links": {
+  "pipelia": "https://open.spotify.com/album/0Ys3gylPJajAQvo6UqgdTN",
+  "levanta": "https://open.spotify.com/track/2OZ0dWqsPSftJnsknSLA5z"
+ },
+ "releases": [
+  {
+   "title": "PIPELIA",
+   "kind": "EP",
+   "artists": [
+    "MGD",
+    "MXZHPHXNK"
+   ],
+   "date": "2026-12-19",
+   "tracks": 5,
+   "apple": "https://music.apple.com/us/album/pipelia-ep/6845990884",
+   "cover": "pipelia",
+   "spotify": "https://open.spotify.com/album/0Ys3gylPJajAQvo6UqgdTN",
+   "list": [
+    {
+     "name": "Original",
+     "seconds": 69,
+     "url": "https://open.spotify.com/track/0xGvVW9kln61fSzj34xwVm",
+     "on": "Spotify"
+    },
+    {
+     "name": "Slowed",
+     "seconds": 77,
+     "url": "https://open.spotify.com/track/1mzAbcGD6Zs5tOUdyfq61Y",
+     "on": "Spotify"
+    },
+    {
+     "name": "Super Slowed",
+     "seconds": 87,
+     "url": "https://open.spotify.com/track/4JTirQVfaNxavYVGxEx0uM",
+     "on": "Spotify"
+    },
+    {
+     "name": "Sped Up",
+     "seconds": 66,
+     "url": "https://open.spotify.com/track/2zdWhDmvy78zuEWftwKVH4",
+     "on": "Spotify"
+    },
+    {
+     "name": "Ultra Slowed",
+     "seconds": 99,
+     "url": "https://open.spotify.com/track/4nnkHyOc67RsHXI8YQocRk",
+     "on": "Spotify"
+    }
+   ]
+  },
+  {
+   "title": "Sinos De Natal 2",
+   "kind": "EP",
+   "artists": [
+    "MGD"
+   ],
+   "date": "2026-12-18",
+   "tracks": 5,
+   "apple": "https://music.apple.com/us/album/sinos-de-natal-2-ep/6847087043",
+   "cover": "sinos-de-natal-2"
+  },
+  {
+   "title": "TRAVESSIA",
+   "kind": "EP",
+   "artists": [
+    "MGD",
+    "yatashi",
+    "MXZHPHXNK"
+   ],
+   "date": "2026-12-11",
+   "tracks": 5,
+   "apple": "https://music.apple.com/us/album/travessia-ep/6838768725",
+   "cover": "travessia"
+  },
+  {
+   "title": "MONTAGEM ZIRKORA",
+   "kind": "EP",
+   "artists": [
+    "MGD",
+    "NTR!X"
+   ],
+   "date": "2026-11-13",
+   "tracks": 6,
+   "apple": "https://music.apple.com/us/album/montagem-zirkora-ep/6829703959",
+   "cover": "montagem-zirkora"
+  },
+  {
+   "title": "LEVANTA!",
+   "kind": "EP",
+   "artists": [
+    "yatashi",
+    "MGD",
+    "LLOYDS PH"
+   ],
+   "date": "2026-11-09",
+   "tracks": 6,
+   "apple": "https://music.apple.com/us/album/levanta-ep/6832554755",
+   "cover": "levanta",
+   "spotify": "https://open.spotify.com/track/2OZ0dWqsPSftJnsknSLA5z"
+  }
+ ]
 }

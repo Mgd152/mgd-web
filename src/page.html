@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MGD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="MGD makes phonk and Brazilian funk. Hear the latest release, see the ten most streamed songs, follow him or send a demo.">
+<link rel="canonical" href="https://mgdbrfunk.com/">
+<meta name="theme-color" content="#03402f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MGD">
+<meta property="og:description" content="Phonk and Brazilian funk producer. Latest release, top 10 songs and demos.">
+<meta property="og:url" content="https://mgdbrfunk.com/">
+<meta property="og:image" content="https://mgdbrfunk.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green MGD lettering over a forest pond">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dela-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/bvp-400-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-phone.webp" media="(max-width:699px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width:700px)" fetchpriority="high">
+<script type="application/ld+json">{{jsonld}}</script>
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<a class="skip" href="#latest">Skip to the music</a>
+<header class="bar">
+  <a class="home" href="#start" aria-label="MGD, back to the top">MGD</a>
+  <nav aria-label="Page">
+    <a href="#latest">Latest</a>
+    <a href="#follow">Follow</a>
+    <a href="#demos">Demos</a>
+    <a href="#top10">Top 10</a>
+  </nav>
+</header>
+<main id="start">
+  <div class="stage">
+    <picture>
+      <source media="(min-width:700px)" srcset="assets/hero-wide.webp" width="2576" height="1172">
+      <img src="assets/hero-phone.webp" width="1196" height="1120" alt="Green MGD lettering floating over a forest pond, with waves and a koi in line art" fetchpriority="high">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <button class="still" type="button" aria-pressed="false" aria-label="Pause the moving water" title="Pause the moving water" hidden>
+      <svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+      <svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1.5v15L16 9z"/></svg>
+    </button>
+  </div>
+  <h1>MGD</h1>
+  <div class="intro">
+    <p>Phonk and Brazilian funk producer. {{listeners}} monthly listeners on Spotify.</p>
+    <div class="acts">
+      <a class="btn go" href="{{spotify}}" target="_blank" rel="noopener">Listen on Spotify</a>
+      <a class="btn alt" href="{{apple}}" target="_blank" rel="noopener">Apple Music</a>
+    </div>
+  </div>
+
+  <section class="latest" id="latest" aria-labelledby="h-latest">
+    <h2 id="h-latest">Latest release</h2>
+{{new}}
+    <h3 class="sub">Out recently</h3>
+    <ul class="recent">
+{{recent}}
+    </ul>
+    <a class="all" href="{{spotify}}/discography/all" target="_blank" rel="noopener">Every release on Spotify</a>
+  </section>
+
+  <section class="follow" id="follow" aria-labelledby="h-follow">
+    <h2 id="h-follow">Follow MGD</h2>
+    <ul>
+      <li><a href="{{spotify}}" target="_blank" rel="noopener"><span class="t">Spotify</span><span class="w">{{listeners}} monthly listeners</span>{{arrow}}</a></li>
+      <li><a href="https://www.tiktok.com/@mgdofc" target="_blank" rel="noopener"><span class="t">TikTok</span><span class="w">@mgdofc</span>{{arrow}}</a></li>
+      <li><a href="https://www.instagram.com/tiktokmgd" target="_blank" rel="noopener"><span class="t">Instagram</span><span class="w">@tiktokmgd</span>{{arrow}}</a></li>
+      <li><a href="{{apple}}" target="_blank" rel="noopener"><span class="t">Apple Music</span><span class="w">MGD</span>{{arrow}}</a></li>
+    </ul>
+  </section>
+
+  <section class="demos" id="demos" aria-labelledby="h-demos">
+    <h2 id="h-demos">Got a good demo or a track with potential? Send it to MGD.</h2>
+    <p class="mail"><a id="address" href="mailto:{{email}}?subject=Demo">{{email}}</a><button class="link" id="copy-address" type="button">Copy address</button></p>
+    <details class="send">
+      <summary class="btn ink"><span class="open">Send a demo</span><span class="shut">Close the form</span></summary>
+      <form novalidate>
+        <div class="field">
+          <label for="demo-artist">Your artist name</label>
+          <input id="demo-artist" name="artist" type="text" autocomplete="nickname" required aria-describedby="demo-error">
+          <p class="err" id="demo-error" role="alert" hidden>Add your artist name so MGD knows who is writing.</p>
+        </div>
+        <div class="field">
+          <label for="demo-link">Link to the track (optional)</label>
+          <input id="demo-link" name="link" type="url" inputmode="url" autocomplete="off" aria-describedby="demo-hint">
+          <small id="demo-hint">Google Drive, Dropbox, SoundCloud or any private link. No link? Attach the MP3 or WAV in your email.</small>
+        </div>
+        <div class="field">
+          <label for="demo-note">Anything to add (optional)</label>
+          <textarea id="demo-note" name="note" rows="4"></textarea>
+        </div>
+        <div class="acts">
+          <button class="btn ink" type="submit">Open it in my email app</button>
+          <button class="link" id="copy-letter" type="button">Copy the message</button>
+        </div>
+        <p class="said" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <section class="top" id="top10" aria-labelledby="h-top" style="--c1:{{tint1}}">
+    <div class="head">
+      <h2 id="h-top">Top 10</h2>
+      <p>MGD's most streamed songs on Spotify, with every version of a song added together.</p>
+    </div>
+    <div class="two">
+      <div class="big" aria-hidden="true">
+{{big}}
+      </div>
+      <ol>
+{{top}}
+      </ol>
+    </div>
+    <p class="note">Streams counted on {{counted}} by <a href="https://kworb.net/spotify/artist/3STYzv5CU439PuqKi0CCGf_songs.html" target="_blank" rel="noopener">kworb.net</a>.</p>
+  </section>
+</main>
+<footer>
+  <ul>
+    <li><a href="{{spotify}}" target="_blank" rel="noopener">Spotify</a></li>
+    <li><a href="https://www.tiktok.com/@mgdofc" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.instagram.com/tiktokmgd" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="{{apple}}" target="_blank" rel="noopener">Apple Music</a></li>
+    <li><a href="#start">Back to top</a></li>
+  </ul>
+  <p>© MGD</p>
+</footer>
+<script>
+{{js}}
+</script>
+</body>
+</html>
