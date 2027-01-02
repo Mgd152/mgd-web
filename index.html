@@ -83,7 +83,7 @@ h1{width:max-content;margin-left:-.04em;font:400 clamp(5.25rem,25vw,11rem)/.8 "D
 .fx:active{transform:scale(.9)}.fx svg{width:18px;height:18px;fill:currentColor}
 .fx .pla,.fx[aria-pressed=true] .pau{display:none}.fx .pau,.fx[aria-pressed=true] .pla{display:block}
 
-h2{--p:1;font-weight:850;font-size:clamp(1.7rem,9vw,4.25rem);line-height:1;letter-spacing:-.025em;font-stretch:calc(76% + 46%*var(--p));text-shadow:0 2px 26px rgba(0,0,0,.42);transform:translateY(calc((1 - var(--p))*46px));opacity:calc(.62 + var(--p)*.38);white-space:nowrap}
+h2{--p:1;font-weight:850;font-size:clamp(1.7rem,9vw,4.25rem);line-height:1;letter-spacing:-.025em;font-stretch:calc(76% + 46%*var(--p));text-shadow:0 2px 26px rgba(0,0,0,.42);transform:translateY(calc((1 - var(--p))*-18px));opacity:calc(.62 + var(--p)*.38);white-space:nowrap}
 
 /* deck */
 .latest{padding:76px 0 40px;overflow:hidden}
@@ -133,7 +133,7 @@ h2{--p:1;font-weight:850;font-size:clamp(1.7rem,9vw,4.25rem);line-height:1;lette
 /* demos */
 .demos{padding:56px var(--g) 30px}
 .panel{position:relative;padding:28px 20px 22px;overflow:hidden;border:1px solid var(--edge);border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05)),rgba(1,22,15,.62)}
-.panel::after{content:"";position:absolute;z-index:0;right:-26%;top:-6%;width:min(118%,760px);aspect-ratio:1568/976;background:linear-gradient(105deg,transparent 20%,var(--hi) 46%,#fff 50%,var(--hi) 54%,transparent 80%) 0 0/300% 100%,color-mix(in srgb,var(--hi) 46%,transparent);-webkit-mask:url(assets/waves.svg) 0 0/100% 100% no-repeat;mask:url(assets/waves.svg) 0 0/100% 100% no-repeat;animation:flow 7s linear infinite;opacity:.88;pointer-events:none}
+.panel::after{content:"";position:absolute;z-index:0;right:-26%;top:-6%;width:min(118%,760px);aspect-ratio:1568/976;background:linear-gradient(105deg,transparent 20%,var(--hi) 46%,#fff 50%,var(--hi) 54%,transparent 80%) 0 0/300% 100%,color-mix(in srgb,var(--hi) 46%,transparent);-webkit-mask:url(assets/waves.svg) 0 0/100% 100% no-repeat,linear-gradient(#000 48%,transparent 76%);-webkit-mask-composite:source-in;mask:url(assets/waves.svg) 0 0/100% 100% no-repeat,linear-gradient(#000 48%,transparent 76%);mask-composite:intersect;animation:flow 7s linear infinite;opacity:.88;pointer-events:none}
 @keyframes flow{from{background-position:120% 0,0 0}to{background-position:-180% 0,0 0}}
 .panel>*{position:relative;z-index:1}
 .demos h2{--p:1;max-width:13em;padding-top:118px;font-size:clamp(1.875rem,1.3rem + 2.5vw,3.25rem);font-stretch:108%;line-height:1.08;white-space:normal;text-wrap:balance;transform:none;opacity:1}
