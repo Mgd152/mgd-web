@@ -27,12 +27,17 @@
 <style>
 {{css}}
 </style>
-<noscript><style>.chip,.main[data-play],.dock .play,.hand,.pic .ic,.steer{display:none!important}</style></noscript>
+<noscript><style>.chip,.dock .play,.hand,.pic .ic,.steer{display:none!important}</style></noscript>
 </head>
 <body>
 <canvas id="air" aria-hidden="true"></canvas>
 <div class="dots" aria-hidden="true"></div>
 <a class="skip" href="#latest">Skip to the music</a>
+<div class="dock" role="region" aria-label="Player and menu">
+  <div class="play"><div><img class="cover" src="covers/{{firstcover}}-s.webp" width="46" height="46" alt=""><span><b></b><small></small></span><canvas class="mini" data-n="14" aria-hidden="true"></canvas><button class="chip" type="button" data-play="{{firstcover}}" data-name="Play {{firsttitle}}" aria-label="Play {{firsttitle}}">{{play}}{{pause}}</button></div></div>
+  <p class="state" role="status"></p>
+  <nav aria-label="Page"><i class="mark"></i><a href="#latest">Latest</a><a href="#follow">Follow</a><a href="#demos">Demos</a><a href="#top10">Top 10</a></nav>
+</div>
 <main>
   <section class="hero" id="start" aria-labelledby="name">
     <div class="scene">
@@ -46,7 +51,6 @@
       <h1 id="name">MGD</h1>
       <p>Phonk and Brazilian funk producer.<br>{{listeners}} monthly listeners on Spotify.</p>
       <div class="acts">
-        {{playfirst}}
         <a class="btn" href="{{spotify}}" target="_blank" rel="noopener">Spotify</a>
         <a class="btn" href="{{apple}}" target="_blank" rel="noopener">Apple Music</a>
         <span class="hand" aria-hidden="true">tap for sound</span>
@@ -82,6 +86,7 @@
 
   <section class="demos" id="demos" aria-labelledby="h-demos">
     <div class="panel">
+      <div class="wave" aria-hidden="true"><i></i></div>
       <h2 id="h-demos" data-in aria-label="Got a good demo or a track with potential? Send it to MGD.">{{words}}</h2>
       <p class="mail"><a id="address" href="mailto:{{email}}?subject=Demo">{{email}}</a><button class="link" id="copy-address" type="button">Copy address</button></p>
       <details class="send">
@@ -117,7 +122,7 @@
       <p>MGD's most streamed songs on Spotify, with every version of a song added together. Tap one to hear 30 seconds.</p>
     </div>
     <div class="two">
-      <div class="big card" aria-hidden="true"><div class="art"><img src="covers/{{bigcover}}.webp" width="1000" height="1000" alt="" loading="lazy"><i class="lamp"></i></div><h3>{{bigtitle}}</h3><p class="by">{{bigby}}</p><canvas class="bars"></canvas></div>
+      <div class="big card" aria-hidden="true"><div class="art"><img src="covers/{{bigcover}}.webp" width="1000" height="1000" alt="" loading="lazy"><i class="lamp"></i></div><h3>{{bigtitle}}</h3><p class="by">{{bigby}}</p><canvas class="bars"></canvas><i class="dim"></i></div>
       <ol>
 {{rows}}
       </ol>
@@ -135,11 +140,6 @@
   </ul>
   <p>© MGD</p>
 </footer>
-<div class="dock">
-  <div class="play"><div><img class="cover" src="covers/{{firstcover}}-s.webp" width="46" height="46" alt=""><span><b></b><small></small></span><canvas class="mini" data-n="14" aria-hidden="true"></canvas><button class="chip" type="button" data-play="{{firstcover}}" data-name="Play {{firsttitle}}" aria-label="Play {{firsttitle}}">{{play}}{{pause}}</button></div></div>
-  <p class="state" role="status"></p>
-  <nav aria-label="Page"><i class="mark"></i><a href="#latest">Latest</a><a href="#follow">Follow</a><a href="#demos">Demos</a><a href="#top10">Top 10</a></nav>
-</div>
 <script type="application/json" id="songs">{{songs}}</script>
 <script>
 {{js}}

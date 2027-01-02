@@ -108,21 +108,28 @@ def save_cover(url, name):
     im.resize((256, 256), Image.LANCZOS).save(ROOT / f"covers/{name}-s.webp", quality=82, method=6)
 
 
-def find_preview(title, albums, mine):
-    """The store's own 30-second preview of the original version. Returns "" when Apple does not have one."""
-    same = lambda a, b: re.sub(r"\s+", " ", a).strip().lower() == re.sub(r"\s+", " ", b).strip().lower()
-    hit = [r for r in mine if same(r["trackName"], title)]
-    if not hit:
-        for a in (a for a in albums if same(a["title"], title)):
-            number = a["apple"].rstrip("/").split("/")[-1]
-            for country in ("us", "gb", "vn"):
-                rows = json.loads(get(f"https://itunes.apple.com/lookup?id={number}&entity=song&country={country}"))["results"]
-                hit = sorted((r for r in rows if r.get("previewUrl")), key=lambda r: r.get("trackNumber", 0))[:1]
-                if hit:
-                    break
+def find_preview(title, version, albums, mine):
+    """The store's own 30-second preview and the song's page: of the original, or of the version asked for."""
+    norm = lambda t: re.sub(r"[\s()\[\]-]+", " ", t).strip().lower()
+    want = norm(f"{title} {version}" if version else title)
+    hit = [r for r in mine if norm(r["trackName"]) == want]
+    for a in (a for a in albums if not hit and norm(a["title"]) == norm(title)):
+        number = a["apple"].rstrip("/").split("/")[-1]
+        for country in ("us", "gb", "vn"):         # the stores do not all list the same songs
+            rows = [r for r in json.loads(get(f"https://itunes.apple.com/lookup?id={number}&entity=song&country={country}"))["results"] if r.get("previewUrl")]
+            rows.sort(key=lambda r: r.get("trackNumber", 0))
+            hit = [r for r in rows if norm(r["trackName"]) == want] or (rows[:1] if not version else [])
             if hit:
                 break
-    return hit[0]["previewUrl"] if hit else ""
+    for country in ("gb", "vn"):
+        if hit or not version:
+            break
+        rows = json.loads(get(APPLE.replace("entity=album", "entity=song").replace("country=us", "country=" + country)))["results"]
+        hit = [r for r in rows if r.get("previewUrl") and norm(r["trackName"]) == want]
+    if not hit:
+        return "", ""
+    link = re.sub(r"apple\.com/[a-z]{2}/", "apple.com/us/", hit[0]["trackViewUrl"]).replace("&uo=4", "")
+    return hit[0]["previewUrl"], link
 
 
 def alive(url):
@@ -141,6 +148,12 @@ def sounds(data, albums, today):
     wanted = {r["cover"]: r["title"] for r in data["songs"] + data["releases"]}
     for name, title in wanted.items():
         s = kept.setdefault(name, {})
+        version = data.get("versions", {}).get(name, "")       # for example {"pipelia": "Slowed"}; empty means the original
+        if s.get("version", "") != version:
+            for key in ("audio", "looked", "link"):
+                s.pop(key, None)
+            s["version"] = version
+            (ROOT / f"beats/{name}.json").unlink(missing_ok=True)
         if "pal" not in s:
             s["pal"] = colour.palette(name)
         file = ROOT / f"beats/{name}.json"
@@ -152,7 +165,7 @@ def sounds(data, albums, today):
             if mine is None:
                 rows = json.loads(get(APPLE.replace("entity=album", "entity=song")))["results"]
                 mine = [r for r in rows if r.get("wrapperType") == "track" and r.get("previewUrl")]
-            url = find_preview(title, albums, mine)
+            url, link = find_preview(title, version, albums, mine)
             s["looked"] = today
             if not url:
                 s.pop("audio", None)
@@ -166,6 +179,8 @@ def sounds(data, albums, today):
                 file.parent.mkdir(exist_ok=True)
                 file.write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
             s["audio"] = url
+            if link:
+                s["link"] = link
         except Exception as e:  # noqa: BLE001
             print("sound skipped for", title, "-", e)
     data["sounds"] = {k: v for k, v in kept.items() if k in wanted}

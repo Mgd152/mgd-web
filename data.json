@@ -328,14 +328,16 @@
  ],
  "sounds": {
   "pipelia": {
-   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/0d/9a/b10d9af2-de31-1e9e-4836-8afe0bf9f57c/mzaf_2138322073967065284.plus.aac.p.m4a",
-   "looked": "2027-01-02",
    "pal": [
     "#180311",
     "#a83184",
     "#fda2db",
     "#da5c74"
-   ]
+   ],
+   "version": "Slowed",
+   "looked": "2027-01-02",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/11/a0/9a11a0f0-7ed2-5188-1bb6-db04669e5470/mzaf_17962892907587971364.plus.aac.p.m4a",
+   "link": "https://music.apple.com/us/album/pipelia-slowed/6845990884?i=6845990890"
   },
   "sinos-de-natal-2": {
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/d2/55/3cd25589-7ce6-caa0-adae-168e765d678b/mzaf_7646246050462703810.plus.aac.p.m4a",
@@ -475,5 +477,8 @@
    "looked": "2027-01-02",
    "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/c6/57/c6c65747-ef9a-8147-4121-beb136d328cd/mzaf_3095431417365906130.plus.aac.p.m4a"
   }
+ },
+ "versions": {
+  "pipelia": "Slowed"
  }
 }

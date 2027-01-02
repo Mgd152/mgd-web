@@ -14,6 +14,7 @@ The website at [mgdbrfunk.com](https://mgdbrfunk.com).
 
 By hand:
 
+- `versions` in `data.json` chooses which version of a release is shown and played, for example `{"pipelia": "Slowed"}`. Without an entry it is the original. The newest release is also the song that starts when the page opens.
 - Spotify does not give the monthly listeners to the daily job. Change `monthly_listeners` in `data.json` when it has moved.
 - A new release links to a Spotify search until its album link is added to `spotify_links` in `data.json`, for example `"pipelia": "https://open.spotify.com/album/..."`. The name is the one used in `covers/`.
 
