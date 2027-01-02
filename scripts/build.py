@@ -6,11 +6,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPOTIFY = "https://open.spotify.com/artist/3STYzv5CU439PuqKi0CCGf"
 APPLE = "https://music.apple.com/us/artist/mgd/1743113481"
 EMAIL = "mgdvn2008@gmail.com"
-ARROW = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>'
+ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>'
+PLAY = '<svg class="ic pla" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.6 2.9v14.2c0 .8.9 1.3 1.6.9l11-7.1c.6-.4.6-1.3 0-1.7l-11-7.1c-.7-.5-1.6 0-1.6.8z"/></svg>'
+PAUSE = '<svg class="ic pau" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.4 2.6h2.4c.6 0 1 .4 1 1v12.8c0 .6-.4 1-1 1H5.4c-.6 0-1-.4-1-1V3.600c0-.6.4-1 1-1zm6.800 0h2.400c.6 0 1 .4 1 1v12.800c0 .6-.4 1-1 1h-2.400c-.6 0-1-.4-1-1V3.600c0-.6.4-1 1-1z"/></svg>'
+HOME = ["#02140e", "#0b8f66", "#8df7d3", "#1a9fb0"]      # the artwork's own colours
+WORDS = "Got a good demo or a track with potential? Send it to MGD."
 OUT = 'target="_blank" rel="noopener"'
 e = html.escape
-# advance widths of Dela Gothic One in 1/1000 em, so a title can be set as wide as its column
-WIDTH = {" ": 200, "!": 309, "#": 924, "&": 771, "'": 294, "(": 358, ")": 358, "+": 572, ",": 272, "-": 490, ".": 272, "/": 499, "0": 917, "1": 588, "2": 835, "3": 881, "4": 924, "5": 884, "6": 856, "7": 777, "8": 876, "9": 856, "?": 764, "A": 943, "B": 894, "C": 943, "D": 893, "E": 867, "F": 860, "G": 919, "H": 918, "I": 661, "J": 884, "K": 916, "L": 804, "M": 1093, "N": 919, "O": 971, "P": 889, "Q": 971, "R": 883, "S": 924, "T": 939, "U": 920, "V": 903, "W": 1096, "X": 880, "Y": 943, "Z": 865, "a": 741, "b": 744, "c": 707, "d": 734, "e": 725, "f": 470, "g": 744, "h": 695, "i": 348, "j": 323, "k": 746, "l": 316, "m": 1098, "n": 695, "o": 736, "p": 734, "q": 734, "r": 577, "s": 709, "t": 513, "u": 695, "v": 698, "w": 880, "x": 683, "y": 698, "z": 671, "À": 943, "Á": 943, "Â": 943, "Ã": 943, "Ç": 943, "É": 867, "Ê": 867, "Í": 661, "Ó": 971, "Ô": 971, "Õ": 971, "Ú": 920, "Ü": 920, "à": 741, "á": 741, "â": 741, "ã": 741, "ç": 707, "é": 725, "ê": 725, "í": 340, "ó": 736, "ô": 736, "õ": 736, "ú": 695, "ü": 695}
 
 
 def floor1(x):
@@ -39,30 +41,13 @@ def day(iso):
     return f"{d.day} {d:%B %Y}"
 
 
-def set_width(title):
-    """Width in em of the widest line when the title is broken well: one line if short, else two, else three."""
-    def em(words):
-        return sum(WIDTH.get(c, 950) for c in " ".join(words)) / 1000
-
-    def best(words, lines):
-        if lines == 1 or len(words) == 1:
-            return em(words)
-        return min(max(em(words[:i]), best(words[i:], lines - 1)) for i in range(1, len(words)))
-    words = title.split()
-    for lines, limit in ((1, 7.2), (2, 9.5)):
-        w = best(words, lines)
-        if w <= limit:
-            return w
-    return best(words, 3)
-
-
 def names(people):
-    return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " and " + people[-1]
+    """Every main artist, in the stores' order: yatashi, MGD & LLOYDS PH."""
+    return people[0] if len(people) == 1 else ", ".join(people[:-1]) + " & " + people[-1]
 
 
-def by(people):
-    others = [p for p in people if p.upper() != "MGD"]
-    return f"with {e(names(others))}" if others else ""
+def credit(song):
+    return names(song.get("artists") or ["MGD"] + [p for p in song["with"].split(", ") if p])
 
 
 def lang(item):
@@ -74,41 +59,56 @@ def on_spotify(r):
 
 
 def render(data):
-    rel, songs = data["releases"], data["songs"]
-    n = rel[0]
-    t = e(n["title"])
-    tracks = f'{n["tracks"]} tracks' if n["tracks"] > 1 else "1 track"
-    who = by(n["artists"])
-    rows = "".join(f'<li><a href="{e(x["url"])}" {OUT}><span>{e(x["name"])}</span><span class="sr">, {x["on"]},</span><span>{x["seconds"] // 60}:{x["seconds"] % 60:02d}</span></a></li>' for x in n.get("list", []))
-    new = f'''    <div class="new">
-      <img src="covers/{n["cover"]}.webp" width="1000" height="1000" alt="{t} cover art">
-      <div>
-        <h3{lang(n)} style="--w:{set_width(n["title"]) + 0.02:.3f}">{t}</h3>
-        {f'<p class="by">{who}</p>' if who else ""}
-        <p class="when">{n["kind"]}, {tracks}. Out {day(n["date"])}.</p>
-        <div class="acts">
-          <a class="btn go" href="{e(on_spotify(n))}" {OUT}>{"Play on Spotify" if n.get("spotify") else "Find it on Spotify"}</a>
-          <a class="btn alt" href="{e(n["apple"])}" {OUT}>Apple Music</a>
-        </div>
-        {f'<ol class="tracks" aria-label="Tracks on {t}">{rows}</ol>' if rows else ""}
-      </div>
-    </div>'''
-    recent = "\n".join(f'''      <li>
-        <a href="{e(on_spotify(r))}" {OUT}><img src="covers/{r["cover"]}-m.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><span class="t"{lang(r)}>{e(r["title"])}</span><span class="w">{by(r["artists"]) or day(r["date"])}</span><span class="sr">, on Spotify</span></a>
-      </li>''' for r in rel[1:5])
-    top = "\n".join(f'''        <li style="--c:{s["tint"]}"><a href="https://open.spotify.com/track/{s["track"]}" {OUT}><span class="n" aria-hidden="true">{i}</span><img src="covers/{s["cover"]}{'' if i == 1 else '-s'}.webp"{' srcset="covers/' + s["cover"] + '-s.webp 256w, covers/' + s["cover"] + '.webp 1000w" sizes="(max-width:699px) 100vw, 92px"' if i == 1 else ''} width="256" height="256" alt="" loading="lazy" decoding="async"><span><span class="t"{lang(s)}>{e(s["title"])}</span>{f'<span class="w">with {e(s["with"])}</span>' if s["with"] else ''}</span><span class="v"><span aria-hidden="true">{short(s["streams"])[0]}</span><span class="sr">, {short(s["streams"])[1]} streams</span></span></a></li>''' for i, s in enumerate(songs, 1))
-    big = "\n".join(f'''        <img {'class="on" src' if i == 0 else 'data-src'}="covers/{s["cover"]}.webp" width="1000" height="1000" alt=""{' loading="lazy"' if i == 0 else ''}>''' for i, s in enumerate(songs))
+    rel, songs, sound = data["releases"][:5], data["songs"], data.get("sounds", {})
+    heard = lambda c: bool(sound.get(c, {}).get("audio"))
+    listing, seen = [], set()
+    for x, who in [(r, names(r["artists"])) for r in rel] + [(s, credit(s)) for s in songs]:
+        c = x["cover"]
+        if c not in seen:
+            seen.add(c)
+            listing.append({"id": c, "title": x["title"], "by": who, "cover": c, "pal": sound.get(c, {}).get("pal", HOME),
+                            **({"audio": sound[c]["audio"]} if heard(c) else {}), **({"beat": 1} if (ROOT / f"beats/{c}.json").exists() else {})})
+
+    ring = rel[-2:] + rel[:-2]          # the newest in the middle, older ones to both sides
+
+    def button(x, cls, inner, more=""):
+        label = f'Play {x["title"]}{more}'
+        name = "" if more else f' aria-label="{e(label)}"'       # a row reads its own visible text, after "Play"
+        return f'<button class="{cls}" type="button" data-play="{x["cover"]}" data-name="{e(label)}"{name}>{inner}</button>'
+
+    cards = "\n".join(f'''        <li class="slot"{" data-new" if r is rel[0] else ""}><article class="card" data-song="{r["cover"]}" aria-labelledby="c-{r["cover"]}">
+          <div class="art"><img src="covers/{r["cover"]}{"" if r is rel[0] else "-m"}.webp" srcset="covers/{r["cover"]}-m.webp 560w, covers/{r["cover"]}.webp 1000w" sizes="(min-width:700px) 336px, 72vw" width="1000" height="1000" alt="" decoding="async"><i class="lamp"></i>{button(r, "chip", PLAY + PAUSE) if heard(r["cover"]) else ""}</div>
+          <h3 id="c-{r["cover"]}"{lang(r)}>{e(r["title"])}</h3>
+          <p class="by">{e(names(r["artists"]))}<br>{r["kind"]}, {day(r["date"])}</p>
+          <canvas class="bars" aria-hidden="true"></canvas>
+          <div class="pair"><a href="{e(on_spotify(r))}" {OUT} aria-label="{e(r["title"])} on Spotify">Spotify</a><a href="{e(r["apple"])}" {OUT} aria-label="{e(r["title"])} on Apple Music">Apple Music</a></div>
+        </article></li>''' for i, r in enumerate(ring))
+
+    def row(i, s):
+        link, n = f"https://open.spotify.com/track/{s['track']}", short(s["streams"])
+        play = heard(s["cover"])
+        inner = (('<span class="sr">Play </span>' if play else "") + f'<span class="pic"><img src="covers/{s["cover"]}-s.webp" width="256" height="256" alt="" loading="lazy" decoding="async">{PLAY + PAUSE if play else ""}</span>'
+                 f'<span class="txt"><b{lang(s)}>{e(s["title"])}</b> {f"<small>with {e(s['with'])}</small> " if s["with"] else ""}<small>{n[0]} streams</small></span>')
+        more = (f' with {s["with"]}' if s["with"] else "") + f" {n[0]} streams"
+        pick = button(s, "pick", inner, more) if play else f'<a class="pick" href="{link}" {OUT} aria-label="{e(s["title"] + more)}, opens Spotify">{inner}</a>'
+        return (f'        <li class="row" data-song="{s["cover"]}"><span class="n" aria-hidden="true">{i}</span>{pick}'
+                f'<a class="out" href="{link}" {OUT} aria-label="{e(s["title"])} on Spotify">{ARROW}</a></li>')
+
+    first = next((r for r in rel if heard(r["cover"])), None)
     ld = {"@context": "https://schema.org", "@type": "MusicGroup", "name": "MGD", "url": "https://mgdbrfunk.com/",
           "image": "https://mgdbrfunk.com/og.jpg", "genre": ["Phonk", "Brazilian funk"],
           "sameAs": [SPOTIFY, APPLE, "https://www.tiktok.com/@mgdofc", "https://www.instagram.com/tiktokmgd"]}
-    css = (ROOT / "src/page.css").read_text(encoding="utf-8")
-    parts = {"css": css.strip(), "js": (ROOT / "src/page.js").read_text(encoding="utf-8").strip(),
-             "jsonld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "spotify": SPOTIFY, "apple": APPLE, "email": EMAIL, "arrow": ARROW,
-             "listeners": about(data["monthly_listeners"]), "new": new, "recent": recent, "top": top, "big": big,
-             "tint1": songs[0]["tint"], "counted": day(data["kworb_updated"])}
-    page = (ROOT / "src/page.html").read_text(encoding="utf-8")
-    page = re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], page)
-    return page
+    src = lambda name: (ROOT / "src" / name).read_text(encoding="utf-8").strip()
+    script = "(function(){\n\"use strict\";\n" + "\n".join(src(n) for n in ("engine.js", "scenes.js", "page.js", "demo.js")) + "\n})();"
+    parts = {"css": src("page.css"), "js": script, "spotify": SPOTIFY, "apple": APPLE, "email": EMAIL, "arrow": ARROW, "play": PLAY, "pause": PAUSE,
+             "jsonld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), "listeners": about(data["monthly_listeners"]),
+             "playfirst": button(first, "btn main", PLAY + PAUSE + f"<span class='lbl'>Play {e(first['title'])}</span>") if first else "",
+             "cards": cards, "ticks": "<i></i>" * len(rel), "rows": "\n".join(row(i, s) for i, s in enumerate(songs, 1)),
+             "words": " ".join(f'<span style="--i:{i}">{e(w)}</span>' for i, w in enumerate(WORDS.split())),
+             "bigcover": songs[0]["cover"], "bigtitle": e(songs[0]["title"]), "bigby": e(credit(songs[0])),
+             "firstcover": (first or rel[0])["cover"], "firsttitle": e((first or rel[0])["title"]), "counted": day(data["kworb_updated"]),
+             "songs": json.dumps({"home": HOME, "releases": [r["cover"] for r in rel], "list": listing}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], src("page.html") + "\n")
 
 
 def main():

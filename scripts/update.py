@@ -5,9 +5,10 @@ Songs:    MGD's table on kworb.net, with every version of a song (Slowed, Sped U
 Releases: the newest EPs and singles listed for MGD on Apple Music (public iTunes lookup).
 Credits:  artist names as Spotify prints them in its public embed.
 Covers:   Apple Music, or Spotify when Apple does not have the song; saved here as WebP.
+Sound:    the address of Apple's 30-second preview, plus its bass measured into beats/ (the page moves to it).
 If a source cannot be read, the old values are kept.
 """
-import datetime, html, io, json, math, pathlib, re, sys, unicodedata, urllib.request
+import datetime, html, io, json, pathlib, re, sys, tempfile, unicodedata, urllib.request
 
 ARTIST = "3STYzv5CU439PuqKi0CCGf"
 KWORB = f"https://kworb.net/spotify/artist/{ARTIST}_songs.html"
@@ -107,40 +108,67 @@ def save_cover(url, name):
     im.resize((256, 256), Image.LANCZOS).save(ROOT / f"covers/{name}-s.webp", quality=82, method=6)
 
 
-def tint(name):
-    """A dark ground in the cover's leading colour: always lightness 0.3 in OKLCH, so white text stays readable."""
-    from PIL import Image
-    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-    im = Image.open(ROOT / f"covers/{name}-s.webp").convert("RGB").resize((48, 48))
-    raw = im.tobytes()
-    bins = [[0.0, 0.0, 0.0] for _ in range(36)]
-    total = 0.0
-    for i in range(0, len(raw), 3):
-        r, g, b = (lin(c / 255) for c in raw[i:i + 3])
-        l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
-        m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
-        s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
-        a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
-        bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
-        c = math.hypot(a, bb)
-        total += c
-        k = bins[int((math.atan2(bb, a) + math.pi) / (2 * math.pi) * 36) % 36]
-        k[0] += c * c; k[1] += a * c; k[2] += bb * c
-    best = max(range(36), key=lambda i: bins[i - 1][0] * 0.6 + bins[i][0] + bins[(i + 1) % 36][0] * 0.6)
-    near = [bins[(best + d) % 36] for d in (-1, 0, 1)]
-    h = math.atan2(sum(n[2] for n in near), sum(n[1] for n in near))
-    chroma = min(0.085, max(0.012, total / (len(raw) / 3) * 0.95))
-    while True:
-        a, b, light = chroma * math.cos(h), chroma * math.sin(h), 0.3
-        l, m, s = ((light + 0.3963377774 * a + 0.2158037573 * b) ** 3, (light - 0.1055613458 * a - 0.0638541728 * b) ** 3,
-                   (light - 0.0894841775 * a - 1.2914855480 * b) ** 3)
-        rgb = (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-               -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
-        if min(rgb) >= -0.0005 or chroma < 0.005:
-            break
-        chroma *= 0.94
-    enc = lambda c: round(255 * (12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055))
-    return "#" + "".join(f"{max(0, min(255, enc(max(0, c)))):02x}" for c in rgb)
+def find_preview(title, albums, mine):
+    """The store's own 30-second preview of the original version. Returns "" when Apple does not have one."""
+    same = lambda a, b: re.sub(r"\s+", " ", a).strip().lower() == re.sub(r"\s+", " ", b).strip().lower()
+    hit = [r for r in mine if same(r["trackName"], title)]
+    if not hit:
+        for a in (a for a in albums if same(a["title"], title)):
+            number = a["apple"].rstrip("/").split("/")[-1]
+            for country in ("us", "gb", "vn"):
+                rows = json.loads(get(f"https://itunes.apple.com/lookup?id={number}&entity=song&country={country}"))["results"]
+                hit = sorted((r for r in rows if r.get("previewUrl")), key=lambda r: r.get("trackNumber", 0))[:1]
+                if hit:
+                    break
+            if hit:
+                break
+    return hit[0]["previewUrl"] if hit else ""
+
+
+def alive(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Range": "bytes=0-99"}), timeout=20) as r:
+            return r.status in (200, 206)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def sounds(data, albums, today):
+    """For every song on the page: its preview, the measured bass in beats/ and the four colours of its cover."""
+    import beat
+    import colour
+    kept, mine = data.setdefault("sounds", {}), None
+    wanted = {r["cover"]: r["title"] for r in data["songs"] + data["releases"]}
+    for name, title in wanted.items():
+        s = kept.setdefault(name, {})
+        if "pal" not in s:
+            s["pal"] = colour.palette(name)
+        file = ROOT / f"beats/{name}.json"
+        try:
+            if s.get("audio") and alive(s["audio"]) and file.exists():
+                continue
+            if not s.get("audio") and s.get("looked", "") > (datetime.date.fromisoformat(today) - datetime.timedelta(days=7)).isoformat():
+                continue
+            if mine is None:
+                rows = json.loads(get(APPLE.replace("entity=album", "entity=song")))["results"]
+                mine = [r for r in rows if r.get("wrapperType") == "track" and r.get("previewUrl")]
+            url = find_preview(title, albums, mine)
+            s["looked"] = today
+            if not url:
+                s.pop("audio", None)
+                continue
+            if url != s.get("audio") or not file.exists():
+                with tempfile.NamedTemporaryFile(suffix=".m4a") as tmp:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                        tmp.write(r.read())
+                    tmp.flush()
+                    result = beat.analyse(tmp.name)
+                file.parent.mkdir(exist_ok=True)
+                file.write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
+            s["audio"] = url
+        except Exception as e:  # noqa: BLE001
+            print("sound skipped for", title, "-", e)
+    data["sounds"] = {k: v for k, v in kept.items() if k in wanted}
 
 
 def song_meta(base, track, albums):
@@ -149,7 +177,7 @@ def song_meta(base, track, albums):
     name = slug(base)
     match = [a for a in albums if a["title"].lower() == base.lower()]
     save_cover(match[0]["art"] if match else art, name)
-    return {"title": base, "with": ", ".join(p for p in people if p.upper() != "MGD"), "cover": name, "tint": tint(name)}
+    return {"title": base, "artists": people, "with": ", ".join(p for p in people if p.upper() != "MGD"), "cover": name}
 
 
 def main():
@@ -221,6 +249,13 @@ def main():
     except Exception as e:  # noqa: BLE001
         status["spotify"] = f"failed: {e}"[:200]
         print("spotify listeners skipped:", e)
+
+    try:
+        sounds(data, albums, today)
+        status["sound"] = f"ok, {sum(1 for v in data['sounds'].values() if v.get('audio'))} of {len(data['sounds'])} songs have a preview"
+    except Exception as e:  # noqa: BLE001
+        status["sound"] = f"failed: {e}"[:200]
+        print("sounds skipped:", e)
 
     # what the last run managed to read, so a quiet failure is visible in the file
     data["sources"] = status

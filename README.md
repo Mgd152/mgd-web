@@ -3,10 +3,12 @@
 The website at [mgdbrfunk.com](https://mgdbrfunk.com).
 
 - `index.html`: the page visitors get. It is written by a script, so do not edit it by hand.
-- `src/`: the page's source. `page.html` holds the text and structure, `page.css` the look, `page.js` the motion and the demo form.
-- `data.json`: what changes over time (newest releases, top 10 songs, monthly listeners).
-- `covers/`, `assets/`: cover art in three sizes; artwork, fonts and the waves traced from the artwork.
+- `src/`: the page's source. `page.html` holds the text and structure, `page.css` the look. `engine.js` is the clock that reads the bass, `scenes.js` draws the fog, the fire and the pond, `page.js` runs the cards, the player and the top 10, `demo.js` the demo form.
+- `data.json`: what changes over time (newest releases, top 10 songs, monthly listeners, and for each song its preview address and the colours of its cover).
+- `beats/`: the bass (30-150 Hz), spectrum, kicks and drop of each preview. Everything that moves on the page follows these numbers.
+- `covers/`, `assets/`: cover art in three sizes; artwork with its depth map, fonts, and the waves traced from the artwork.
 - `scripts/update.py`: refreshes `data.json` and `covers/` from Apple Music, Spotify's public embed and kworb.net.
+- `scripts/beat.py`, `scripts/colour.py`: measure a preview, and take four colours from a cover.
 - `scripts/build.py`: writes `index.html` from `src/` and `data.json`. Run it after changing either.
 - `.github/workflows/update.yml`: runs both once a day and commits the result, so a new EP shows up as the latest release by itself.
 

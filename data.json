@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "kworb_updated": "2026/10/15",
  "monthly_listeners": 999600,
  "listeners_checked": "2026-12-31",
@@ -8,90 +8,120 @@
  "songs": [
   {
    "title": "VEM NO PIQUE",
+   "artists": [
+    "MGD",
+    "Hwungii",
+    "Itamar Mc"
+   ],
    "with": "Hwungii, Itamar Mc",
    "cover": "vem-no-pique",
-   "tint": "#2e2c38",
    "versions": 6,
    "streams": 84218525,
    "track": "3GbduPQThq9KIJ9Ql3JEaR"
   },
   {
    "title": "Biométrica Nolípta",
+   "artists": [
+    "MGD",
+    "DJ Angeos"
+   ],
    "with": "DJ Angeos",
    "cover": "biometrica-nolipta",
-   "tint": "#501815",
    "versions": 5,
    "streams": 14417786,
    "track": "2YPiNil6XvVRFEkQ6svhBW"
   },
   {
    "title": "VEM NO PIQUE 2",
+   "artists": [
+    "MGD",
+    "Hwungii",
+    "Itamar Mc"
+   ],
    "with": "Hwungii, Itamar Mc",
    "cover": "vem-no-pique-2",
-   "tint": "#312e25",
    "versions": 4,
    "streams": 8703482,
    "track": "5trJ0fYvTlm8d0DWJnQmaX"
   },
   {
    "title": "Funk Do Basics",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
    "cover": "funk-do-basics",
-   "tint": "#501912",
    "versions": 3,
    "streams": 5054888,
    "track": "2HazHXgnYILlw6ePPCjvn3"
   },
   {
    "title": "MONTAGEM BOYFRIEND",
+   "artists": [
+    "DJ KVNXD",
+    "MGD"
+   ],
    "with": "DJ KVNXD",
    "cover": "montagem-boyfriend",
-   "tint": "#4c1c1a",
    "versions": 5,
    "streams": 3992438,
    "track": "22Br96kE35UcXvI92adPQY"
   },
   {
    "title": "MONTAGEM LUNAR ABYSS",
+   "artists": [
+    "MGD",
+    "NTRXBRST"
+   ],
    "with": "NTRXBRST",
    "cover": "montagem-lunar-abyss",
-   "tint": "#0d333b",
    "versions": 5,
    "streams": 3725552,
    "track": "2chCt6kp9o87nynVPu2JwR"
   },
   {
    "title": "SEM VERGONHA?",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
    "cover": "sem-vergonha",
-   "tint": "#332f06",
    "versions": 3,
    "streams": 3116254,
    "track": "2KEanMN5FkYI1DYyOwkDUT"
   },
   {
    "title": "Sinos De Natal",
+   "artists": [
+    "MGD",
+    "MXZHPHXNK"
+   ],
    "with": "MXZHPHXNK",
    "cover": "sinos-de-natal",
-   "tint": "#452220",
    "versions": 3,
    "streams": 2003228,
    "track": "5IYh0hX2MpnAeV5Na5VEqg"
   },
   {
    "title": "Una Mas Funk",
+   "artists": [
+    "MGD",
+    "KhangMxne",
+    "HITEXODUS"
+   ],
    "with": "KhangMxne, HITEXODUS",
    "cover": "una-mas-funk",
-   "tint": "#441c3e",
    "versions": 3,
    "streams": 1956033,
    "track": "7FPqKePJ8SwUyMqjHeiGHR"
   },
   {
    "title": "DON POLLO FUNK",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
    "cover": "don-pollo-funk",
-   "tint": "#382d01",
    "versions": 3,
    "streams": 1720311,
    "track": "7sxo0c9vaahfOvhnQtwyTz"
@@ -100,69 +130,100 @@
  "meta": {
   "vem no pique": {
    "title": "VEM NO PIQUE",
+   "artists": [
+    "MGD",
+    "Hwungii",
+    "Itamar Mc"
+   ],
    "with": "Hwungii, Itamar Mc",
-   "cover": "vem-no-pique",
-   "tint": "#2e2c38"
+   "cover": "vem-no-pique"
   },
   "biométrica nolípta": {
    "title": "Biométrica Nolípta",
+   "artists": [
+    "MGD",
+    "DJ Angeos"
+   ],
    "with": "DJ Angeos",
-   "cover": "biometrica-nolipta",
-   "tint": "#501815"
+   "cover": "biometrica-nolipta"
   },
   "vem no pique 2": {
    "title": "VEM NO PIQUE 2",
+   "artists": [
+    "MGD",
+    "Hwungii",
+    "Itamar Mc"
+   ],
    "with": "Hwungii, Itamar Mc",
-   "cover": "vem-no-pique-2",
-   "tint": "#312e25"
+   "cover": "vem-no-pique-2"
   },
   "funk do basics": {
    "title": "Funk Do Basics",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
-   "cover": "funk-do-basics",
-   "tint": "#501912"
+   "cover": "funk-do-basics"
   },
   "montagem boyfriend": {
    "title": "MONTAGEM BOYFRIEND",
+   "artists": [
+    "DJ KVNXD",
+    "MGD"
+   ],
    "with": "DJ KVNXD",
-   "cover": "montagem-boyfriend",
-   "tint": "#4c1c1a"
+   "cover": "montagem-boyfriend"
   },
   "montagem lunar abyss": {
    "title": "MONTAGEM LUNAR ABYSS",
+   "artists": [
+    "MGD",
+    "NTRXBRST"
+   ],
    "with": "NTRXBRST",
-   "cover": "montagem-lunar-abyss",
-   "tint": "#0d333b"
+   "cover": "montagem-lunar-abyss"
   },
   "sem vergonha?": {
    "title": "SEM VERGONHA?",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
-   "cover": "sem-vergonha",
-   "tint": "#332f06"
+   "cover": "sem-vergonha"
   },
   "sinos de natal": {
    "title": "Sinos De Natal",
+   "artists": [
+    "MGD",
+    "MXZHPHXNK"
+   ],
    "with": "MXZHPHXNK",
-   "cover": "sinos-de-natal",
-   "tint": "#452220"
+   "cover": "sinos-de-natal"
   },
   "una mas funk": {
    "title": "Una Mas Funk",
+   "artists": [
+    "MGD",
+    "KhangMxne",
+    "HITEXODUS"
+   ],
    "with": "KhangMxne, HITEXODUS",
-   "cover": "una-mas-funk",
-   "tint": "#441c3e"
+   "cover": "una-mas-funk"
   },
   "don pollo funk": {
    "title": "DON POLLO FUNK",
+   "artists": [
+    "MGD"
+   ],
    "with": "",
-   "cover": "don-pollo-funk",
-   "tint": "#382d01"
+   "cover": "don-pollo-funk"
   }
  },
  "sources": {
   "apple": "ok, newest is PIPELIA",
   "kworb": "ok, 50 tracks",
-  "spotify": "failed: monthly listeners not found"
+  "spotify": "failed: monthly listeners not found",
+  "sound": "ok, 13 of 15 songs have a preview"
  },
  "spotify_links": {
   "pipelia": "https://open.spotify.com/album/0Ys3gylPJajAQvo6UqgdTN",
@@ -264,5 +325,155 @@
    "cover": "levanta",
    "spotify": "https://open.spotify.com/track/2OZ0dWqsPSftJnsknSLA5z"
   }
- ]
+ ],
+ "sounds": {
+  "pipelia": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/0d/9a/b10d9af2-de31-1e9e-4836-8afe0bf9f57c/mzaf_2138322073967065284.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#180311",
+    "#a83184",
+    "#fda2db",
+    "#da5c74"
+   ]
+  },
+  "sinos-de-natal-2": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/d2/55/3cd25589-7ce6-caa0-adae-168e765d678b/mzaf_7646246050462703810.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#000d1a",
+    "#0571a2",
+    "#8bcdf8",
+    "#e45262"
+   ]
+  },
+  "travessia": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/8e/31/998e317a-5722-eefa-9f3e-fa303ffd250e/mzaf_5648731298586515068.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#021000",
+    "#367c0b",
+    "#9bd884",
+    "#1094df"
+   ]
+  },
+  "levanta": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/73/8e/61738e0b-98ee-c487-54b8-64b5cb023130/mzaf_8402984042154804618.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#1c0203",
+    "#bc2633",
+    "#fdaba7",
+    "#d6690e"
+   ]
+  },
+  "vem-no-pique": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/49/dc/f349dca4-94c8-e2a9-9f6c-59ac11dc58af/mzaf_12647606837220016547.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#0c0913",
+    "#6d618b",
+    "#c7bee0",
+    "#7290ac"
+   ]
+  },
+  "biometrica-nolipta": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c4/95/d8/c495d867-2dca-fe10-cbcf-b251b45f8691/mzaf_18305093058063614786.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#1c0202",
+    "#c50613",
+    "#ffaba0",
+    "#d06e08"
+   ]
+  },
+  "vem-no-pique-2": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ff/14/b0/ff14b0a0-282a-650e-a3f6-01cec0142f0c/mzaf_11945069654936669704.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#0d0b04",
+    "#736847",
+    "#ccc4aa",
+    "#889076"
+   ]
+  },
+  "montagem-boyfriend": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/3e/8a/7c3e8a53-3816-bdfc-258e-5a3ffd09e399/mzaf_13695564640800820000.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#1c0203",
+    "#c50029",
+    "#ffaaa6",
+    "#2f9aba"
+   ]
+  },
+  "montagem-lunar-abyss": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/3a/59/233a59dd-5740-e53c-5d83-6903437adb83/mzaf_15656642497803965655.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#000e12",
+    "#197585",
+    "#97cfdb",
+    "#cb51cc"
+   ]
+  },
+  "sem-vergonha": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/0d/fd/3e0dfd2c-1b01-3175-7007-4394008f15f1/mzaf_3159441334855558200.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#0e0b00",
+    "#756b0b",
+    "#cfc783",
+    "#ba7b54"
+   ]
+  },
+  "sinos-de-natal": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/11/21/4d112111-ae57-7c8a-1b26-a10fba7f98d7/mzaf_7383595333474112782.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#1c0203",
+    "#bd2332",
+    "#feaaa6",
+    "#9983a0"
+   ]
+  },
+  "don-pollo-funk": {
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/02/eb/c602ebed-dd0a-dfbb-b2a3-9a933a6438f1/mzaf_18108804381855656544.plus.aac.p.m4a",
+   "looked": "2027-01-02",
+   "pal": [
+    "#120a00",
+    "#7e6601",
+    "#dac377",
+    "#df5f22"
+   ]
+  },
+  "funk-do-basics": {
+   "pal": [
+    "#1c0202",
+    "#c50613",
+    "#ffaba0",
+    "#d06e08"
+   ],
+   "looked": "2027-01-02"
+  },
+  "una-mas-funk": {
+   "pal": [
+    "#160316",
+    "#9d369d",
+    "#f2a5f0",
+    "#7d86cb"
+   ],
+   "looked": "2027-01-02"
+  },
+  "montagem-zirkora": {
+   "pal": [
+    "#1b0300",
+    "#ae4203",
+    "#feae8d",
+    "#a88900"
+   ],
+   "looked": "2027-01-02",
+   "audio": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/c6/57/c6c65747-ef9a-8147-4121-beb136d328cd/mzaf_3095431417365906130.plus.aac.p.m4a"
+  }
+ }
 }
